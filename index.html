@@ -1,0 +1,4272 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Verrel — Evening &amp; Tailoring</title>
+  <style>
+    :root {
+      --u: 1px;
+      --paper: #FAF7F2;
+      --ink: #1A1716;
+      --near-black: #141211;
+      --muted: #6E655D;
+      --hairline: #DFD8CE;
+      --rail-top: 218;
+      --rail-sag: 46;
+      --gap: 118;
+      --gs: 0.385;
+      --start: 106;
+      --drawer-w: 420px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, select, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--paper);
+      transition: right 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      right: 0;
+    }
+
+    body.drawer-open .page {
+      right: var(--drawer-w);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .utility-bar {
+      position: absolute;
+      top: calc(94 * var(--u));
+      right: calc(48 * var(--u));
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: calc(20 * var(--u));
+      font-size: calc(12 * var(--u));
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .utility-links a {
+      position: relative;
+      padding-bottom: calc(2 * var(--u));
+      transition: color 0.2s ease;
+    }
+
+    .utility-links a:hover,
+    .utility-links a.is-active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-row {
+      position: absolute;
+      top: calc(40 * var(--u));
+      left: 0;
+      right: 0;
+      height: calc(42 * var(--u));
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .nav-row * {
+      pointer-events: auto;
+    }
+
+    .wordmark {
+      position: absolute;
+      left: calc(48 * var(--u));
+      top: calc(6 * var(--u));
+      font-size: calc(22 * var(--u));
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--near-black);
+    }
+
+    .nav-links {
+      position: absolute;
+      left: 50%;
+      top: calc(10 * var(--u));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: calc(32 * var(--u));
+      font-size: calc(14 * var(--u));
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: calc(4 * var(--u));
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--near-black);
+      font-weight: 600;
+    }
+
+    .nav-tools {
+      position: absolute;
+      right: calc(48 * var(--u));
+      top: calc(2 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+    }
+
+    .search-pill {
+      height: calc(34 * var(--u));
+      padding: 0 calc(14 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(7 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      color: var(--ink);
+    }
+
+    .search-icon {
+      width: calc(15 * var(--u));
+      height: calc(15 * var(--u));
+    }
+
+    .account-btn,
+    .bag-btn {
+      position: relative;
+      width: calc(36 * var(--u));
+      height: calc(36 * var(--u));
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bag-btn {
+      margin-left: calc(4 * var(--u));
+    }
+
+    .bag-badge {
+      position: absolute;
+      top: calc(2 * var(--u));
+      right: calc(1 * var(--u));
+      min-width: calc(17 * var(--u));
+      height: calc(17 * var(--u));
+      padding: 0 calc(4 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: var(--near-black);
+      color: #FFFFFF;
+      font-size: calc(10.5 * var(--u));
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      position: absolute;
+      top: calc(94 * var(--u));
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: calc(14 * var(--u));
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .eyebrow-left,
+    .eyebrow-right {
+      font-size: calc(11 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .eyebrow-divider {
+      width: calc(22 * var(--u));
+      height: calc(1 * var(--u));
+      background-color: #C8BFA8;
+    }
+
+    .headline {
+      position: absolute;
+      top: calc(126 * var(--u));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: calc(50 * var(--u));
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--near-black);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .headline .word {
+      display: inline-block;
+      margin-right: calc(12 * var(--u));
+    }
+
+    .headline .word:last-child {
+      margin-right: 0;
+    }
+
+    .rail-zone {
+      position: absolute;
+      top: calc(188 * var(--u));
+      bottom: calc(115 * var(--u));
+      left: 0;
+      right: 0;
+      z-index: 15;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .rail-zone.is-dragging {
+      cursor: grabbing;
+    }
+
+    .rail-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .garments-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .g {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    .g.qv-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .drop, .sway, .lift {
+      position: relative;
+    }
+
+    .sway {
+      transform-origin: 0px 0px;
+    }
+
+    .lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .g.hov .lift {
+      transform: translateY(calc(8 * var(--u))) scale(1.12);
+    }
+
+    .face {
+      position: absolute;
+      background-repeat: no-repeat;
+      transition: opacity 0.24s ease;
+    }
+
+    .face-front {
+      opacity: 0;
+    }
+
+    .g.hov .face-side {
+      opacity: 0;
+    }
+
+    .g.hov .face-front {
+      opacity: 1;
+    }
+
+    .custom-hanger-hook {
+      position: absolute;
+      left: calc(-10 * var(--u));
+      top: calc(-10 * var(--u));
+      width: calc(20 * var(--u));
+      height: calc(12 * var(--u));
+      border: calc(2 * var(--u)) solid #B49A6A;
+      border-bottom: none;
+      border-radius: calc(10 * var(--u)) calc(10 * var(--u)) 0 0;
+      pointer-events: none;
+    }
+
+    .custom-garment-img {
+      object-fit: cover;
+      border-radius: calc(6 * var(--u));
+      box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(26, 23, 22, 0.14);
+    }
+
+    .price-tag {
+      position: absolute;
+      top: calc(18 * var(--u));
+      left: calc(14 * var(--u));
+      padding: calc(3 * var(--u)) calc(7 * var(--u));
+      background-color: #FFFDF9;
+      border: calc(1 * var(--u)) solid #D5CBB9;
+      border-radius: calc(3 * var(--u));
+      font-size: calc(10 * var(--u));
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      z-index: 4;
+    }
+
+    .g.hov .price-tag {
+      opacity: 1;
+    }
+
+    .price-tag-hole {
+      display: inline-block;
+      width: calc(4 * var(--u));
+      height: calc(4 * var(--u));
+      border-radius: 50%;
+      background-color: var(--paper);
+      border: calc(1 * var(--u)) solid #B8AC97;
+      margin-right: calc(4 * var(--u));
+      vertical-align: middle;
+    }
+
+    .floor-shadow {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(26, 23, 22, 0.18) 0%, rgba(26, 23, 22, 0) 72%);
+      pointer-events: none;
+    }
+
+    .hit-btn {
+      position: absolute;
+      top: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(22 * var(--u));
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .footer * {
+      pointer-events: auto;
+    }
+
+    .footer-left {
+      position: absolute;
+      left: calc(48 * var(--u));
+      bottom: 0;
+    }
+
+    .hint-wrap {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-left.has-hover .hint-wrap {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hint-rule {
+      width: calc(18 * var(--u));
+      height: calc(1 * var(--u));
+      background-color: #B4A794;
+    }
+
+    .hint-text {
+      font-size: calc(12 * var(--u));
+      color: var(--muted);
+    }
+
+    .hover-meta {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      gap: calc(2 * var(--u));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-left.has-hover .hover-meta {
+      opacity: 1;
+    }
+
+    .hover-meta-name {
+      font-size: calc(14 * var(--u));
+      font-weight: 600;
+      color: var(--near-black);
+    }
+
+    .hover-meta-price {
+      font-size: calc(12.5 * var(--u));
+      color: var(--muted);
+    }
+
+    .footer-progress {
+      position: absolute;
+      left: 50%;
+      bottom: calc(6 * var(--u));
+      transform: translateX(-50%);
+      width: calc(140 * var(--u));
+      height: calc(3 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: #E5DEC9;
+      overflow: hidden;
+    }
+
+    .footer-progress-thumb {
+      position: relative;
+      width: 58%;
+      height: 100%;
+      border-radius: calc(999 * var(--u));
+      background-color: var(--near-black);
+      left: 0;
+    }
+
+    .footer-right {
+      position: absolute;
+      right: calc(48 * var(--u));
+      bottom: 0;
+      text-align: right;
+    }
+
+    .footer-copy {
+      font-size: calc(12.5 * var(--u));
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .shop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      margin-top: calc(8 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+      color: var(--near-black);
+    }
+
+    .shop-arrow {
+      width: calc(15 * var(--u));
+      height: calc(10 * var(--u));
+    }
+
+    /* Quick-view */
+    .qv {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--paper);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    body.qv-open .qv {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .qv-rod {
+      position: absolute;
+      width: calc(1.5 * var(--u));
+      background-color: #C2A877;
+    }
+
+    .qv-img {
+      position: absolute;
+      will-change: transform, opacity;
+    }
+
+    .qv-face {
+      position: absolute;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .qv-face.is-active {
+      opacity: 1;
+    }
+
+    .custom-qv-img {
+      position: absolute;
+      object-fit: cover;
+      border-radius: calc(8 * var(--u));
+      box-shadow: 0 calc(14 * var(--u)) calc(32 * var(--u)) rgba(26, 23, 22, 0.16);
+      transition: opacity 0.25s ease;
+    }
+
+    .qv-close {
+      position: absolute;
+      top: calc(36 * var(--u));
+      right: calc(48 * var(--u));
+      height: calc(36 * var(--u));
+      padding: 0 calc(14 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .qv-info {
+      position: absolute;
+      right: calc(90 * var(--u));
+      top: 50%;
+      transform: translateY(-50%);
+      width: calc(360 * var(--u));
+    }
+
+    .qv-counter {
+      font-size: calc(11 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: calc(8 * var(--u));
+    }
+
+    .qv-name {
+      font-size: calc(28 * var(--u));
+      font-weight: 600;
+      color: var(--near-black);
+      margin-bottom: calc(8 * var(--u));
+    }
+
+    .qv-price {
+      font-size: calc(18 * var(--u));
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: calc(16 * var(--u));
+    }
+
+    .qv-colors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+      margin-bottom: calc(18 * var(--u));
+    }
+
+    .qv-color-chip {
+      height: calc(30 * var(--u));
+      padding: 0 calc(10 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(6 * var(--u));
+    }
+
+    .qv-color-chip.is-selected {
+      border-color: var(--near-black);
+      background-color: #EFEAE2;
+      font-weight: 600;
+    }
+
+    .qv-color-dot {
+      width: calc(10 * var(--u));
+      height: calc(10 * var(--u));
+      border-radius: 50%;
+      border: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.2);
+    }
+
+    .qv-tabs {
+      display: flex;
+      gap: calc(10 * var(--u));
+      margin-bottom: calc(18 * var(--u));
+    }
+
+    .qv-tab {
+      padding: calc(6 * var(--u)) calc(14 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+    }
+
+    .qv-tab.is-active {
+      background-color: var(--near-black);
+      border-color: var(--near-black);
+      color: #FFFFFF;
+    }
+
+    .qv-size-label {
+      font-size: calc(11 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: calc(8 * var(--u));
+    }
+
+    .qv-sizes {
+      display: flex;
+      gap: calc(8 * var(--u));
+      margin-bottom: calc(20 * var(--u));
+    }
+
+    .qv-size-btn {
+      width: calc(44 * var(--u));
+      height: calc(38 * var(--u));
+      border-radius: calc(4 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .qv-size-btn.is-selected {
+      background-color: var(--near-black);
+      border-color: var(--near-black);
+      color: #FFFFFF;
+    }
+
+    .qv-add-btn {
+      width: 100%;
+      height: calc(50 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: var(--near-black);
+      color: #FFFFFF;
+      font-size: calc(14 * var(--u));
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--u));
+      margin-bottom: calc(16 * var(--u));
+    }
+
+    .qv-spinner {
+      width: calc(15 * var(--u));
+      height: calc(15 * var(--u));
+      border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: qvSpin 0.7s linear infinite;
+    }
+
+    @keyframes qvSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .qv-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(12.5 * var(--u));
+      color: var(--muted);
+    }
+
+    .qv-pdp-link {
+      text-decoration: underline;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .fly-clone {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      background-repeat: no-repeat;
+    }
+
+    /* Drawer */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: calc(-1 * var(--drawer-w));
+      width: var(--drawer-w);
+      height: 100vh;
+      z-index: 60;
+      background-color: var(--paper);
+      border-left: calc(1 * var(--u)) solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      transition: right 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.drawer-open .drawer {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: calc(20 * var(--u)) calc(24 * var(--u));
+      border-bottom: calc(1 * var(--u)) solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title-group {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+    }
+
+    .drawer-title {
+      font-size: calc(18 * var(--u));
+      font-weight: 600;
+    }
+
+    .drawer-count-chip {
+      padding: calc(2 * var(--u)) calc(8 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: #EFEAE2;
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+    }
+
+    .drawer-close {
+      width: calc(32 * var(--u));
+      height: calc(32 * var(--u));
+      border-radius: 50%;
+      border: calc(1 * var(--u)) solid var(--hairline);
+      font-size: calc(18 * var(--u));
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: calc(18 * var(--u)) calc(24 * var(--u));
+    }
+
+    .drawer-body .g,
+    .drawer-body .garments-layer,
+    .drawer-body .rail-zone {
+      display: none !important;
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: calc(68 * var(--u)) 1fr auto;
+      gap: calc(12 * var(--u));
+      padding-bottom: calc(14 * var(--u));
+      margin-bottom: calc(14 * var(--u));
+      border-bottom: calc(1 * var(--u)) solid #ECE6DC;
+    }
+
+    .cart-thumb-box {
+      position: relative;
+      background-color: #F3EFE8;
+      border-radius: calc(6 * var(--u));
+      overflow: hidden;
+    }
+
+    .cart-thumb-face {
+      position: absolute;
+      background-repeat: no-repeat;
+    }
+
+    .cart-thumb-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-name {
+      font-size: calc(13.5 * var(--u));
+      font-weight: 600;
+      margin-bottom: calc(3 * var(--u));
+    }
+
+    .cart-item-sub {
+      font-size: calc(11.5 * var(--u));
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: calc(8 * var(--u));
+    }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: calc(1 * var(--u)) solid var(--hairline);
+      border-radius: calc(999 * var(--u));
+      background-color: #FFFFFF;
+    }
+
+    .qty-btn {
+      width: calc(26 * var(--u));
+      height: calc(26 * var(--u));
+      font-size: calc(14 * var(--u));
+    }
+
+    .qty-val {
+      min-width: calc(20 * var(--u));
+      text-align: center;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .trash-btn {
+      color: var(--muted);
+      padding: calc(4 * var(--u));
+    }
+
+    .cart-line-total {
+      font-size: calc(13 * var(--u));
+      font-weight: 600;
+    }
+
+    .checkout-fields {
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+      margin-bottom: calc(12 * var(--u));
+    }
+
+    .checkout-input,
+    .checkout-select {
+      width: 100%;
+      height: calc(36 * var(--u));
+      padding: 0 calc(10 * var(--u));
+      border-radius: calc(6 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12.5 * var(--u));
+    }
+
+    .payment-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(8 * var(--u));
+    }
+
+    .pay-method-btn {
+      height: calc(34 * var(--u));
+      border-radius: calc(6 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pay-method-btn.is-selected {
+      background-color: var(--near-black);
+      border-color: var(--near-black);
+      color: #FFFFFF;
+    }
+
+    .drawer-footer {
+      padding: calc(16 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u));
+      border-top: calc(1 * var(--u)) solid var(--hairline);
+      background-color: var(--paper);
+    }
+
+    .drawer-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: calc(6 * var(--u));
+    }
+
+    .drawer-total-label {
+      font-size: calc(13.5 * var(--u));
+      color: var(--muted);
+    }
+
+    .drawer-total-val {
+      font-size: calc(18 * var(--u));
+      font-weight: 700;
+    }
+
+    .drawer-note {
+      font-size: calc(11.5 * var(--u));
+      color: var(--muted);
+      margin-bottom: calc(10 * var(--u));
+    }
+
+    .checkout-btn {
+      width: 100%;
+      height: calc(44 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: var(--near-black);
+      color: #FFFFFF;
+      font-size: calc(13.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .order-receipt {
+      display: none;
+      margin-top: calc(12 * var(--u));
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(8 * var(--u));
+      background-color: #EFEAE2;
+      font-size: calc(12 * var(--u));
+    }
+
+    .order-receipt.is-visible {
+      display: block;
+    }
+
+    .order-receipt-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: calc(6 * var(--u));
+    }
+
+    .order-receipt-item {
+      display: flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      margin-top: calc(6 * var(--u));
+    }
+
+    .order-receipt-thumb {
+      border-radius: calc(4 * var(--u));
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .order-receipt-meta {
+      flex: 1;
+    }
+
+    .order-receipt-sub {
+      font-size: calc(11 * var(--u));
+      color: var(--muted);
+    }
+
+    .order-receipt-amt {
+      font-weight: 600;
+    }
+
+    /* Info / Search / Admin Modal */
+    .info-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background-color: rgba(20, 18, 17, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20 * var(--u));
+    }
+
+    .info-backdrop.is-open {
+      display: flex;
+    }
+
+    .info-modal {
+      width: 100%;
+      max-width: calc(680 * var(--u));
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--paper);
+      border: calc(1 * var(--u)) solid var(--hairline);
+      border-radius: calc(12 * var(--u));
+      padding: calc(24 * var(--u));
+      box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(20, 18, 17, 0.22);
+    }
+
+    .info-modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: calc(12 * var(--u));
+      margin-bottom: calc(16 * var(--u));
+    }
+
+    .info-kicker {
+      font-size: calc(10.5 * var(--u));
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: calc(4 * var(--u));
+    }
+
+    .info-title {
+      font-size: calc(22 * var(--u));
+      font-weight: 600;
+      color: var(--near-black);
+    }
+
+    .info-close {
+      width: calc(32 * var(--u));
+      height: calc(32 * var(--u));
+      border-radius: 50%;
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(18 * var(--u));
+      flex-shrink: 0;
+    }
+
+    .info-copy {
+      font-size: calc(13.5 * var(--u));
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: calc(16 * var(--u));
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+      margin-bottom: calc(18 * var(--u));
+    }
+
+    .info-row {
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(6 * var(--u));
+      background-color: #FFFFFF;
+      border: calc(1 * var(--u)) solid #ECE6DC;
+      font-size: calc(12.5 * var(--u));
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .admin-cred-card {
+      padding: calc(12 * var(--u)) calc(14 * var(--u));
+      border-radius: calc(8 * var(--u));
+      background-color: #FFFFFF;
+      border: calc(1 * var(--u)) solid var(--hairline);
+      margin-bottom: calc(14 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+    }
+
+    .admin-cred-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(10 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      color: var(--muted);
+    }
+
+    .admin-code-pill {
+      padding: calc(3 * var(--u)) calc(8 * var(--u));
+      border-radius: calc(4 * var(--u));
+      background-color: #EFEAE2;
+      color: var(--near-black);
+      font-weight: 700;
+      font-size: calc(12 * var(--u));
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+      margin-bottom: calc(16 * var(--u));
+    }
+
+    .admin-tab-btn {
+      padding: calc(7 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .admin-tab-btn.is-active {
+      background-color: var(--near-black);
+      border-color: var(--near-black);
+      color: #FFFFFF;
+    }
+
+    .admin-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(10 * var(--u));
+      margin-bottom: calc(14 * var(--u));
+    }
+
+    .search-input-wrap {
+      margin-bottom: calc(14 * var(--u));
+    }
+
+    .search-input {
+      width: 100%;
+      height: calc(42 * var(--u));
+      padding: 0 calc(14 * var(--u));
+      border-radius: calc(6 * var(--u));
+      border: calc(1.5 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(14 * var(--u));
+    }
+
+    .search-results {
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+      max-height: calc(320 * var(--u));
+      overflow-y: auto;
+    }
+
+    .search-item {
+      width: 100%;
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(6 * var(--u));
+      background-color: #FFFFFF;
+      border: calc(1 * var(--u)) solid #ECE6DC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(10 * var(--u));
+      text-align: left;
+    }
+
+    .search-item-title {
+      font-size: calc(13.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .search-item-meta {
+      font-size: calc(11.5 * var(--u));
+      color: var(--muted);
+    }
+
+    .search-item-cta {
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .remove-item-cta {
+      padding: calc(5 * var(--u)) calc(10 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: #FFF0F0;
+      color: #9E2A2B;
+      border: calc(1 * var(--u)) solid #E5C2C2;
+      font-size: calc(11.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .info-action-btn {
+      width: 100%;
+      height: calc(46 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: var(--near-black);
+      color: #FFFFFF;
+      font-size: calc(14.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .info-secondary-btn {
+      width: 100%;
+      height: calc(42 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1.5 * var(--u)) solid #C5B9A9;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-size: calc(13.5 * var(--u));
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(14 * var(--u));
+      margin-bottom: calc(14 * var(--u));
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+      margin-bottom: calc(14 * var(--u));
+    }
+
+    .form-label {
+      font-size: calc(11.5 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-input {
+      width: 100%;
+      height: calc(42 * var(--u));
+      padding: 0 calc(12 * var(--u));
+      border-radius: calc(4 * var(--u));
+      border: calc(1.5 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(14 * var(--u));
+    }
+
+    .upload-box {
+      border: calc(1.5 * var(--u)) dashed #C4B9A8;
+      border-radius: calc(6 * var(--u));
+      background-color: #FFFFFF;
+      padding: calc(12 * var(--u));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--u));
+      min-height: calc(116 * var(--u));
+      text-align: center;
+    }
+
+    .upload-preview {
+      width: calc(68 * var(--u));
+      height: calc(86 * var(--u));
+      object-fit: contain;
+      border-radius: calc(4 * var(--u));
+      display: none;
+    }
+
+    .upload-preview.has-img {
+      display: block;
+    }
+
+    .upload-btn-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background-color: #EFEAE2;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+    }
+
+    .toggle-chip {
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(999 * var(--u));
+      border: calc(1.5 * var(--u)) solid var(--hairline);
+      background-color: #FFFFFF;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: calc(6 * var(--u));
+    }
+
+    .toggle-chip.is-selected {
+      background-color: var(--near-black);
+      border-color: var(--near-black);
+      color: #FFFFFF;
+    }
+
+    .custom-color-bar {
+      display: flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      margin-top: calc(8 * var(--u));
+    }
+
+    .color-picker-input {
+      width: calc(38 * var(--u));
+      height: calc(34 * var(--u));
+      border: calc(1 * var(--u)) solid var(--hairline);
+      border-radius: calc(4 * var(--u));
+      padding: calc(2 * var(--u));
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .small-btn {
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(4 * var(--u));
+      background-color: #EFEAE2;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .form-status {
+      font-size: calc(13 * var(--u));
+      color: #2B5B3A;
+      margin-top: calc(8 * var(--u));
+      min-height: calc(18 * var(--u));
+    }
+
+    .form-error {
+      font-size: calc(13 * var(--u));
+      color: #9E2A2B;
+      margin-top: calc(8 * var(--u));
+      min-height: calc(18 * var(--u));
+    }
+
+    /* Mobile Responsive Overrides — Full Feature Parity & Clean Layout */
+    body.is-phone .utility-bar {
+      top: calc(104 * var(--u));
+      right: calc(14 * var(--u));
+    }
+
+    body.is-phone .utility-links {
+      gap: calc(10 * var(--u));
+      font-size: calc(9.5 * var(--u));
+    }
+
+    body.is-phone .nav-row {
+      top: calc(24 * var(--u));
+      height: calc(42 * var(--u));
+    }
+
+    body.is-phone .wordmark {
+      left: calc(16 * var(--u));
+      top: calc(10 * var(--u));
+      font-size: calc(14.5 * var(--u));
+      letter-spacing: 0.1em;
+    }
+
+    body.is-phone .nav-links {
+      display: flex;
+      left: calc(16 * var(--u));
+      top: calc(42 * var(--u));
+      transform: none;
+      gap: calc(14 * var(--u));
+      font-size: calc(11.5 * var(--u));
+    }
+
+    body.is-phone .nav-tools {
+      right: calc(14 * var(--u));
+      top: calc(4 * var(--u));
+      gap: calc(4 * var(--u));
+    }
+
+    body.is-phone .search-pill {
+      height: calc(28 * var(--u));
+      padding: 0 calc(9 * var(--u));
+      font-size: calc(10.5 * var(--u));
+      gap: calc(4 * var(--u));
+    }
+
+    body.is-phone .account-btn,
+    body.is-phone .bag-btn {
+      width: calc(32 * var(--u));
+      height: calc(32 * var(--u));
+    }
+
+    body.is-phone .bag-btn {
+      margin-left: 0;
+    }
+
+    body.is-phone .eyebrow {
+      top: calc(104 * var(--u));
+      left: calc(16 * var(--u));
+      transform: none;
+      gap: calc(6 * var(--u));
+    }
+
+    body.is-phone .eyebrow-left,
+    body.is-phone .eyebrow-right {
+      font-size: calc(8.5 * var(--u));
+      letter-spacing: 0.1em;
+    }
+
+    body.is-phone .eyebrow-divider {
+      width: calc(10 * var(--u));
+    }
+
+    body.is-phone .headline {
+      top: calc(130 * var(--u));
+      width: calc(340 * var(--u));
+      font-size: calc(30 * var(--u));
+      line-height: 1.06;
+      white-space: normal;
+    }
+
+    body.is-phone .rail-zone {
+      top: calc(196 * var(--u));
+      bottom: calc(134 * var(--u));
+    }
+
+    body.is-phone .footer {
+      bottom: calc(14 * var(--u));
+      height: auto;
+    }
+
+    body.is-phone .footer-left {
+      left: calc(16 * var(--u));
+      bottom: 0;
+      width: calc(155 * var(--u));
+    }
+
+    body.is-phone .hint-text {
+      font-size: calc(10 * var(--u));
+      line-height: 1.25;
+    }
+
+    body.is-phone .footer-progress {
+      bottom: calc(4 * var(--u));
+      width: calc(74 * var(--u));
+    }
+
+    body.is-phone .footer-right {
+      right: calc(16 * var(--u));
+      bottom: 0;
+      max-width: calc(175 * var(--u));
+    }
+
+    body.is-phone .footer-copy {
+      font-size: calc(10 * var(--u));
+      line-height: 1.3;
+    }
+
+    body.is-phone .shop-link {
+      font-size: calc(10.5 * var(--u));
+      margin-top: calc(4 * var(--u));
+    }
+
+    body.is-phone .qv-close {
+      top: calc(16 * var(--u));
+      right: calc(16 * var(--u));
+    }
+
+    body.is-phone .qv-info {
+      left: calc(16 * var(--u));
+      right: calc(16 * var(--u));
+      top: auto;
+      bottom: calc(16 * var(--u));
+      width: auto;
+      transform: none;
+      padding: calc(12 * var(--u));
+      border-radius: calc(12 * var(--u));
+      background-color: rgba(250, 247, 242, 0.96);
+      border: calc(1 * var(--u)) solid var(--hairline);
+    }
+
+    body.is-phone .qv-name {
+      font-size: calc(19 * var(--u));
+    }
+
+    body.is-phone .drawer {
+      width: 100%;
+      --drawer-w: 100vw;
+    }
+
+    body.is-phone.drawer-open .page {
+      right: 0;
+    }
+
+    body.is-phone .form-grid,
+    body.is-phone .admin-actions-row,
+    body.is-phone .payment-choice-row {
+      grid-template-columns: 1fr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <div class="stage" id="stage">
+      <header class="utility-bar" aria-label="Utility">
+        <nav class="utility-links">
+          <a href="#care" id="utilCare">Care</a>
+          <a href="#journal" id="utilJournal">Journal</a>
+          <a href="#admin-portal" id="utilAdmin">Admin Portal</a>
+        </nav>
+      </header>
+
+      <nav class="nav-row" aria-label="Primary">
+        <a href="#home" class="wordmark" id="wordmark">MAISON VERREL</a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home" id="navHome" class="is-active">Home</a>
+          <a href="#contact" id="navContact">Contact</a>
+        </div>
+
+        <div class="nav-tools">
+          <button type="button" class="search-pill" id="searchPill" aria-label="Search">
+            <svg class="search-icon" viewBox="0 0 19 19" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7" stroke="#2A2420" stroke-width="1.7" />
+              <line x1="15.5" y1="15.5" x2="18" y2="18" stroke="#2A2420" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span class="search-label">Search</span>
+          </button>
+
+          <button type="button" class="account-btn" id="accountBtn" aria-label="Admin Portal">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <circle cx="11" cy="7.5" r="4" stroke="#1A1716" stroke-width="1.6" />
+              <path d="M3.5 19.5C4.6 15.8 7.5 14 11 14C14.5 14 17.4 15.8 18.5 19.5" stroke="#1A1716" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button type="button" class="bag-btn" id="bagBtn" aria-label="Shopping bag">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path d="M7.5 7.5V6.5C7.5 4.567 9.067 3 11 3C12.933 3 14.5 4.567 14.5 6.5V7.5" stroke="#1A1716" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M4.2 7.5H17.8L19 19.5H3L4.2 7.5Z" stroke="#1A1716" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span class="bag-badge" id="bagBadge">3</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="eyebrow" id="eyebrow">
+        <span class="eyebrow-left">NEW COLLECTION</span>
+        <span class="eyebrow-divider" aria-hidden="true"></span>
+        <span class="eyebrow-right">EVENING &amp; TAILORING</span>
+      </div>
+
+      <h1 class="headline" id="headline">
+        <span class="word w-0">Silhouettes</span>
+        <span class="word w-1">that</span>
+        <span class="word w-2">hang</span>
+        <span class="word w-3">right.</span>
+      </h1>
+
+      <section class="rail-zone" id="railZone" aria-label="Boutique clothing rail">
+        <svg class="rail-svg" id="railSvg" aria-hidden="true">
+          <defs>
+            <linearGradient id="railGoldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E9DCBC" />
+              <stop offset="45%" stop-color="#C2A877" />
+              <stop offset="100%" stop-color="#7F6743" />
+            </linearGradient>
+          </defs>
+          <path id="railShadowPath" fill="none" stroke="rgba(80,60,35,.12)" />
+          <path id="railMainPath" fill="none" stroke="url(#railGoldGrad)" />
+          <path id="railHighlightPath" fill="none" stroke="rgba(255,247,226,.85)" />
+        </svg>
+        <div class="garments-layer" id="garmentsLayer"></div>
+      </section>
+
+      <footer class="footer" id="footer">
+        <div class="footer-left" id="footerLeft">
+          <div class="hint-wrap" id="hintWrap">
+            <span class="hint-rule" aria-hidden="true"></span>
+            <span class="hint-text" id="hintText">Hover a piece · click to look closer</span>
+          </div>
+          <div class="hover-meta" id="hoverMeta" aria-hidden="true">
+            <span class="hover-meta-name" id="hoverMetaName"></span>
+            <span class="hover-meta-price" id="hoverMetaPrice">$690.00</span>
+          </div>
+        </div>
+
+        <div class="footer-progress" id="footerProgress">
+          <div class="footer-progress-thumb" id="progressThumb"></div>
+        </div>
+
+        <div class="footer-right" id="footerRight">
+          <p class="footer-copy">
+            Cut from Italian silk and wool.<br />
+            Tailored to order. Made to last.
+          </p>
+          <a href="#collection" class="shop-link" id="shopLink">
+            <span>Shop the Collection</span>
+            <svg class="shop-arrow" viewBox="0 0 15 10" fill="none" aria-hidden="true">
+              <line x1="0" y1="5" x2="13.5" y2="5" stroke="#1A1716" stroke-width="1.3" />
+              <path d="M9.5 1.5L13.5 5L9.5 8.5" stroke="#1A1716" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Quick-view modal layer -->
+    <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvName">
+      <div class="qv-rod" id="qvRod"></div>
+      <div class="qv-img" id="qvImg">
+        <div class="qv-face" id="qvFaceFront"></div>
+        <div class="qv-face" id="qvFaceBack"></div>
+        <img class="custom-qv-img" id="qvCustomFront" alt="" style="display:none;" />
+        <img class="custom-qv-img" id="qvCustomBack" alt="" style="display:none;" />
+      </div>
+
+      <button type="button" class="qv-close" id="qvClose" aria-label="Close quick view">
+        <span>Close</span>
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="qv-info" id="qvInfo">
+        <div class="qv-counter qv-stagger" id="qvCounter">1 / 20</div>
+        <h2 class="qv-name qv-stagger" id="qvName">Noir Tailored Blazer</h2>
+        <div class="qv-price qv-stagger" id="qvPrice">$690.00</div>
+        <div class="qv-colors qv-stagger" id="qvColors" aria-label="Available colors"></div>
+
+        <div class="qv-tabs qv-stagger" role="tablist">
+          <button type="button" class="qv-tab is-active" id="tabFront" role="tab" aria-selected="true">Front</button>
+          <button type="button" class="qv-tab" id="tabBack" role="tab" aria-selected="false">Back</button>
+        </div>
+
+        <div class="qv-size-label qv-stagger">SIZE</div>
+        <div class="qv-sizes qv-stagger" id="qvSizes" role="radiogroup" aria-label="Size">
+          <button type="button" class="qv-size-btn is-selected" data-size="S" aria-checked="true" role="radio">S</button>
+          <button type="button" class="qv-size-btn" data-size="M" aria-checked="false" role="radio">M</button>
+          <button type="button" class="qv-size-btn" data-size="L" aria-checked="false" role="radio">L</button>
+          <button type="button" class="qv-size-btn" data-size="XL" aria-checked="false" role="radio">XL</button>
+        </div>
+
+        <button type="button" class="qv-add-btn qv-stagger" id="qvAddBtn">Add to cart</button>
+
+        <div class="qv-meta qv-stagger">
+          <span id="qvMetaName">Noir Tailored Blazer</span>
+          <a href="#product" class="qv-pdp-link" id="qvPdpLink">View product page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info, Search & Admin Portal Modal -->
+  <div class="info-backdrop" id="infoBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="info-modal" id="infoModal">
+      <div class="info-modal-top">
+        <div>
+          <div class="info-kicker" id="infoKicker">MAISON VERREL</div>
+          <h2 class="info-title" id="infoTitle">Section</h2>
+        </div>
+        <button type="button" class="info-close" id="infoClose" aria-label="Close dialog">×</button>
+      </div>
+      <div id="infoContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="drawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h2 class="drawer-title">Cart</h2>
+        <span class="drawer-count-chip" id="drawerCountChip">3</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-footer">
+      <div class="checkout-fields">
+        <input type="text" id="customerNameInput" class="checkout-input" placeholder="Customer Full Name (e.g. Ayesha Khan)" />
+        <input type="text" id="customerContactInput" class="checkout-input" placeholder="Phone or Email (e.g. 0300-1234567)" />
+        <div class="payment-choice-row" role="group" aria-label="Payment Method">
+          <button type="button" class="pay-method-btn is-selected" data-method="Cash">Cash</button>
+          <button type="button" class="pay-method-btn" data-method="Online Card">Online Card</button>
+        </div>
+        <input type="text" id="cardLastFourInput" class="checkout-input" placeholder="Card Last 4 Digits (e.g. 4821)" style="display:none;" maxlength="4" />
+      </div>
+
+      <div class="drawer-total-row">
+        <span class="drawer-total-label">Estimated total</span>
+        <span class="drawer-total-val" id="drawerTotalVal">$2,070.00</span>
+      </div>
+      <p class="drawer-note" id="checkoutStatusNote">Saved permanently to Admin Database upon checkout.</p>
+      <button type="button" class="checkout-btn" id="checkoutBtn">Place Order &amp; Save</button>
+      <div class="order-receipt" id="orderReceipt" aria-live="polite">
+        <div class="order-receipt-head">
+          <span id="orderReceiptId">Order Confirmed</span>
+          <span id="orderReceiptTotal"></span>
+        </div>
+        <div id="orderReceiptList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Anti-Inspect & Anti-Copy Guard */
+      function isEditableTarget(el) {
+        if (!el) return false;
+        const tag = el.tagName ? el.tagName.toLowerCase() : "";
+        return tag === "input" || tag === "textarea" || tag === "select" || Boolean(el.isContentEditable);
+      }
+
+      document.addEventListener("contextmenu", (e) => {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      }, true);
+
+      ["copy", "cut", "dragstart", "selectstart"].forEach((evtName) => {
+        document.addEventListener(evtName, (e) => {
+          if (!isEditableTarget(e.target)) {
+            e.preventDefault();
+          }
+        }, true);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const key = (e.key || "").toLowerCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+        const shift = e.shiftKey;
+        const alt = e.altKey;
+
+        const isDevToolsShortcut =
+          key === "f12" ||
+          (ctrlOrMeta && shift && (key === "i" || key === "j" || key === "c" || key === "k")) ||
+          (e.metaKey && alt && (key === "i" || key === "j" || key === "c")) ||
+          (ctrlOrMeta && (key === "u" || key === "s" || key === "p"));
+
+        if (isDevToolsShortcut) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      setInterval(() => {
+        const widthGap = window.outerWidth - window.innerWidth > 160;
+        const heightGap = window.outerHeight - window.innerHeight > 160;
+        if (widthGap || heightGap) {
+          document.body.style.opacity = "0.08";
+        } else {
+          document.body.style.opacity = "";
+        }
+      }, 900);
+
+      const PROXY_BASE = "https://images.higgs.ai/?default=1&output=webp&w=1360&q=85&url=";
+      const SHEET_SOURCES = {
+        side: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261113_115504_3ab92758-5854-4a1c-85db-ff8efd929e86.png",
+        front: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261113_115743_54dc8c72-0be0-4858-bd0c-10ecb399c16c.png",
+        back: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261113_115613_7d45aea6-1bea-41ff-b878-72d7c8bcb9da.png"
+      };
+
+      const SHEET_URLS = {
+        side: PROXY_BASE + encodeURIComponent(SHEET_SOURCES.side),
+        front: PROXY_BASE + encodeURIComponent(SHEET_SOURCES.front),
+        back: PROXY_BASE + encodeURIComponent(SHEET_SOURCES.back)
+      };
+
+      const GARMENTS = [
+        "Noir Tailored Blazer",
+        "Ivory Belted Trench",
+        "Oxblood Silk Slip",
+        "Taupe Wool Blazer",
+        "Champagne Bias Slip",
+        "Pearl Silk Slip",
+        "Taupe Belted Trench",
+        "Oxblood Satin Gown"
+      ];
+
+      const DEFAULT_COLORS = [
+        { name: "Noir", hex: "#1A1716" },
+        { name: "Ivory", hex: "#F4EFE6" },
+        { name: "Oxblood", hex: "#6A1E24" },
+        { name: "Taupe", hex: "#8E7E6C" },
+        { name: "Champagne", hex: "#DFC9A6" }
+      ];
+
+      const CROPS = {
+        side: [
+          [44, 619, 185],
+          [45, 860, 514],
+          [45, 876, 834],
+          [45, 606, 1169],
+          [1024, 937, 177],
+          [1024, 936, 511],
+          [1024, 907, 825],
+          [1024, 962, 1166]
+        ],
+        front: [
+          [79, 552, 175],
+          [76, 900, 511],
+          [76, 913, 848],
+          [80, 550, 1179],
+          [1024, 936, 177],
+          [1024, 940, 513],
+          [1024, 894, 851],
+          [1024, 938, 1185]
+        ],
+        back: [
+          [76, 515, 176],
+          [60, 890, 508],
+          [60, 901, 845],
+          [76, 520, 1180],
+          [1026, 931, 175],
+          [1026, 929, 508],
+          [1024, 901, 845],
+          [1024, 934, 1184]
+        ]
+      };
+
+      const PIECE_K_ORDER = [0, 1, 2, 3, 4, 0, 5, 6, 7, 0, 4, 1, 2, 3, 5, 6, 7, 1, 4, 3];
+      const TAG_ANGLES = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5];
+      const NEIGHBOUR_OFFSETS = [0, 46, 22, 8, 0];
+      const DEFAULT_UNIT_PRICE = 690;
+
+      const DB_NAME = "MaisonVerrelDB";
+      const DB_VERSION = 4;
+      const STORE_PRODUCTS = "customProducts";
+      const STORE_ADMIN = "adminAuth";
+      const STORE_ORDERS = "adminOrders";
+      const ADMIN_RECORD_KEY = "primary_admin";
+
+      function openProductDB() {
+        return new Promise((resolve, reject) => {
+          if (!("indexedDB" in window)) {
+            reject(new Error("IndexedDB not supported"));
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_PRODUCTS)) {
+              db.createObjectStore(STORE_PRODUCTS, { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains(STORE_ADMIN)) {
+              db.createObjectStore(STORE_ADMIN, { keyPath: "key" });
+            }
+            if (!db.objectStoreNames.contains(STORE_ORDERS)) {
+              db.createObjectStore(STORE_ORDERS, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveCustomProductToDB(product) {
+        try {
+          const db = await openProductDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_PRODUCTS, "readwrite");
+            tx.objectStore(STORE_PRODUCTS).put(product);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      async function deleteCustomProductFromDB(productId) {
+        if (!productId) return false;
+        try {
+          const db = await openProductDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_PRODUCTS, "readwrite");
+            tx.objectStore(STORE_PRODUCTS).delete(productId);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      async function loadCustomProductsFromDB() {
+        try {
+          const db = await openProductDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_PRODUCTS, "readonly");
+            const req = tx.objectStore(STORE_PRODUCTS).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (_err) {
+          return [];
+        }
+      }
+
+      async function saveOrderToAdminDB(orderRecord) {
+        try {
+          const db = await openProductDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_ORDERS, "readwrite");
+            tx.objectStore(STORE_ORDERS).put(orderRecord);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      async function loadOrdersFromAdminDB() {
+        try {
+          const db = await openProductDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_ORDERS, "readonly");
+            const req = tx.objectStore(STORE_ORDERS).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (_err) {
+          return [];
+        }
+      }
+
+      function generateRandomAdminId() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let suffix = "";
+        for (let i = 0; i < 6; i++) {
+          suffix += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return `MV-OWN-${suffix}`;
+      }
+
+      function generateRandomPassword() {
+        const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        const lower = "abcdefghjkmnpqrstuvwxyz";
+        const digits = "23456789";
+        const symbols = "@#$%";
+        const pool = upper + lower + digits + symbols;
+        let pwd =
+          upper[Math.floor(Math.random() * upper.length)] +
+          lower[Math.floor(Math.random() * lower.length)] +
+          digits[Math.floor(Math.random() * digits.length)] +
+          symbols[Math.floor(Math.random() * symbols.length)];
+        for (let i = 0; i < 6; i++) {
+          pwd += pool[Math.floor(Math.random() * pool.length)];
+        }
+        return pwd;
+      }
+
+      async function saveAdminCredentialsToDB(adminId, password) {
+        const record = {
+          key: ADMIN_RECORD_KEY,
+          adminId: String(adminId).trim(),
+          password: String(password),
+          updatedAt: Date.now()
+        };
+        try {
+          const db = await openProductDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_ADMIN, "readwrite");
+            tx.objectStore(STORE_ADMIN).put(record);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_err) {
+          // Fallback if IndexedDB is blocked
+        }
+        return record;
+      }
+
+      async function getOrCreateAdminCredentials() {
+        try {
+          const db = await openProductDB();
+          const existing = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_ADMIN, "readonly");
+            const req = tx.objectStore(STORE_ADMIN).get(ADMIN_RECORD_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          if (existing && existing.adminId && existing.password) {
+            return existing;
+          }
+        } catch (_err) {
+          // Fallback to random pair
+        }
+        return await saveAdminCredentialsToDB(generateRandomAdminId(), generateRandomPassword());
+      }
+
+      let adminCreds = null;
+      let isAdminLoggedIn = false;
+      let activeAdminTab = "add";
+      let selectedPaymentMethod = "Cash";
+
+      function fileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Failed to read image"));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function formatCurrency(amount) {
+        const num = Number(amount) || DEFAULT_UNIT_PRICE;
+        return `$${num.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function formatShortTag(amount) {
+        const num = Math.round(Number(amount) || DEFAULT_UNIT_PRICE);
+        return `$${num}`;
+      }
+
+      const activeSheetUrls = {
+        side: SHEET_URLS.side,
+        front: SHEET_URLS.front,
+        back: SHEET_URLS.back
+      };
+
+      const sheetReady = {};
+      const sheetImages = {};
+      ["side", "front", "back"].forEach((view) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        sheetImages[view] = img;
+        sheetReady[view] = new Promise((resolve) => {
+          let triedFallback = false;
+          const finish = () => {
+            if (typeof img.decode === "function") {
+              img.decode().then(() => resolve(true)).catch(() => resolve(true));
+            } else {
+              resolve(true);
+            }
+          };
+          img.addEventListener("load", finish, { once: true });
+          img.addEventListener("error", () => {
+            if (!triedFallback) {
+              triedFallback = true;
+              activeSheetUrls[view] = SHEET_SOURCES[view];
+              applyActiveSheetUrls();
+              img.src = SHEET_SOURCES[view];
+            } else {
+              resolve(false);
+            }
+          });
+          img.src = SHEET_URLS[view];
+          if (img.complete && img.naturalWidth > 0) {
+            finish();
+          }
+        });
+      });
+
+      const isTouchDevice = () => window.matchMedia("(hover: none)").matches || navigator.maxTouchPoints > 0;
+      const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const pageEl = document.getElementById("page");
+      const railZone = document.getElementById("railZone");
+      const railShadowPath = document.getElementById("railShadowPath");
+      const railMainPath = document.getElementById("railMainPath");
+      const railHighlightPath = document.getElementById("railHighlightPath");
+      const garmentsLayer = document.getElementById("garmentsLayer");
+      const hintTextEl = document.getElementById("hintText");
+      const footerLeftEl = document.getElementById("footerLeft");
+      const hoverMetaNameEl = document.getElementById("hoverMetaName");
+      const hoverMetaPriceEl = document.getElementById("hoverMetaPrice");
+      const progressThumbEl = document.getElementById("progressThumb");
+      const searchPill = document.getElementById("searchPill");
+      const accountBtn = document.getElementById("accountBtn");
+      const bagBtn = document.getElementById("bagBtn");
+      const bagBadge = document.getElementById("bagBadge");
+      const wordmarkEl = document.getElementById("wordmark");
+      const navHomeEl = document.getElementById("navHome");
+      const navContactEl = document.getElementById("navContact");
+      const utilCareEl = document.getElementById("utilCare");
+      const utilJournalEl = document.getElementById("utilJournal");
+      const utilAdminEl = document.getElementById("utilAdmin");
+      const shopLinkEl = document.getElementById("shopLink");
+      const qvRod = document.getElementById("qvRod");
+      const qvImg = document.getElementById("qvImg");
+      const qvFaceFront = document.getElementById("qvFaceFront");
+      const qvFaceBack = document.getElementById("qvFaceBack");
+      const qvCustomFront = document.getElementById("qvCustomFront");
+      const qvCustomBack = document.getElementById("qvCustomBack");
+      const qvClose = document.getElementById("qvClose");
+      const qvCounter = document.getElementById("qvCounter");
+      const qvName = document.getElementById("qvName");
+      const qvPrice = document.getElementById("qvPrice");
+      const qvColors = document.getElementById("qvColors");
+      const tabFront = document.getElementById("tabFront");
+      const tabBack = document.getElementById("tabBack");
+      const qvSizes = document.getElementById("qvSizes");
+      const qvAddBtn = document.getElementById("qvAddBtn");
+      const qvMetaName = document.getElementById("qvMetaName");
+      const qvPdpLink = document.getElementById("qvPdpLink");
+      const drawerEl = document.getElementById("drawer");
+      const drawerClose = document.getElementById("drawerClose");
+      const drawerBody = document.getElementById("drawerBody");
+      const drawerCountChip = document.getElementById("drawerCountChip");
+      const drawerTotalVal = document.getElementById("drawerTotalVal");
+      const customerNameInput = document.getElementById("customerNameInput");
+      const customerContactInput = document.getElementById("customerContactInput");
+      const cardLastFourInput = document.getElementById("cardLastFourInput");
+      const checkoutStatusNote = document.getElementById("checkoutStatusNote");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      const orderReceipt = document.getElementById("orderReceipt");
+      const orderReceiptId = document.getElementById("orderReceiptId");
+      const orderReceiptTotal = document.getElementById("orderReceiptTotal");
+      const orderReceiptList = document.getElementById("orderReceiptList");
+      const infoBackdrop = document.getElementById("infoBackdrop");
+      const infoKicker = document.getElementById("infoKicker");
+      const infoTitle = document.getElementById("infoTitle");
+      const infoContent = document.getElementById("infoContent");
+      const infoClose = document.getElementById("infoClose");
+
+      document.querySelectorAll(".pay-method-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPaymentMethod = btn.dataset.method || "Cash";
+          document.querySelectorAll(".pay-method-btn").forEach((b) => {
+            b.classList.toggle("is-selected", b === btn);
+          });
+          cardLastFourInput.style.display = selectedPaymentMethod === "Online Card" ? "block" : "none";
+        });
+      });
+
+      function syncHintCopy() {
+        hintTextEl.textContent = isTouchDevice()
+          ? "Tap a piece · tap again to look closer"
+          : "Hover a piece · click to look closer";
+      }
+      syncHintCopy();
+
+      let u = 1;
+      let pageWidth = window.innerWidth;
+      let pageHeight = window.innerHeight;
+      let railTop = 218;
+      let railSag = 46;
+      let gap = 118;
+      let gs = 0.385;
+      let start = 106;
+
+      let scrollTarget = 0;
+      let scrollCur = 0;
+      let scrollVel = 0;
+
+      let hoveredPiece = -1;
+      let tappedOncePiece = -1;
+      let qvPieceIndex = -1;
+      let qvActiveView = "front";
+      let qvSelectedSize = "S";
+      let qvSelectedColor = "";
+      let qvAnimToken = 0;
+      let isAddingToCart = false;
+
+      let isPointerDown = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScrollTarget = 0;
+      let dragSamples = [];
+      let suppressNextClick = false;
+
+      let cartItems = [
+        { id: "seed-1", k: 3, customProduct: null, name: GARMENTS[3], price: DEFAULT_UNIT_PRICE, size: "M", color: "Taupe", view: "front", qty: 1, isNew: false },
+        { id: "seed-2", k: 4, customProduct: null, name: GARMENTS[4], price: DEFAULT_UNIT_PRICE, size: "S", color: "Champagne", view: "front", qty: 1, isNew: false },
+        { id: "seed-3", k: 1, customProduct: null, name: GARMENTS[1], price: DEFAULT_UNIT_PRICE, size: "M", color: "Ivory", view: "front", qty: 1, isNew: false }
+      ];
+
+      let pieces = [];
+
+      function reindexPieces() {
+        pieces.forEach((p, idx) => {
+          p.index = idx;
+          p.el.dataset.index = String(idx);
+          p.priceTagEl.style.transform = `rotate(${TAG_ANGLES[idx % TAG_ANGLES.length]}deg)`;
+        });
+      }
+
+      function createPieceElement(index, spec) {
+        const isCustom = Boolean(spec.customProduct);
+        const name = spec.name;
+        const price = Number(spec.price) || DEFAULT_UNIT_PRICE;
+
+        const g = document.createElement("div");
+        g.className = "g";
+        g.dataset.index = String(index);
+
+        const drop = document.createElement("div");
+        drop.className = "drop";
+
+        const sway = document.createElement("div");
+        sway.className = "sway";
+
+        const lift = document.createElement("div");
+        lift.className = "lift";
+
+        let faceSideEl = null;
+        let faceFrontEl = null;
+        let customSideImg = null;
+        let customFrontImg = null;
+        let hangerHookEl = null;
+
+        if (!isCustom) {
+          faceSideEl = document.createElement("div");
+          faceSideEl.className = "face face-side";
+          faceSideEl.style.backgroundImage = `url("${activeSheetUrls.side}")`;
+
+          faceFrontEl = document.createElement("div");
+          faceFrontEl.className = "face face-front";
+          faceFrontEl.style.backgroundImage = `url("${activeSheetUrls.front}")`;
+
+          lift.appendChild(faceSideEl);
+          lift.appendChild(faceFrontEl);
+        } else {
+          hangerHookEl = document.createElement("div");
+          hangerHookEl.className = "custom-hanger-hook";
+
+          customSideImg = document.createElement("img");
+          customSideImg.className = "custom-garment-img face face-side";
+          customSideImg.src = spec.customProduct.frontImage;
+          customSideImg.alt = `${name} side view`;
+
+          customFrontImg = document.createElement("img");
+          customFrontImg.className = "custom-garment-img face face-front";
+          customFrontImg.src = spec.customProduct.frontImage;
+          customFrontImg.alt = `${name} front view`;
+
+          lift.appendChild(hangerHookEl);
+          lift.appendChild(customSideImg);
+          lift.appendChild(customFrontImg);
+        }
+
+        const priceTag = document.createElement("div");
+        priceTag.className = "price-tag";
+        const hole = document.createElement("span");
+        hole.className = "price-tag-hole";
+        priceTag.appendChild(hole);
+        priceTag.appendChild(document.createTextNode(formatShortTag(price)));
+        priceTag.style.transform = `rotate(${TAG_ANGLES[index % TAG_ANGLES.length]}deg)`;
+
+        lift.appendChild(priceTag);
+        sway.appendChild(lift);
+        drop.appendChild(sway);
+
+        const floorShadow = document.createElement("div");
+        floorShadow.className = "floor-shadow";
+
+        const hitBtn = document.createElement("button");
+        hitBtn.type = "button";
+        hitBtn.className = "hit-btn";
+        hitBtn.setAttribute("aria-label", `${name}, ${formatShortTag(price)}`);
+
+        g.appendChild(drop);
+        g.appendChild(floorShadow);
+        g.appendChild(hitBtn);
+        garmentsLayer.appendChild(g);
+
+        const pieceObj = {
+          index,
+          k: spec.k,
+          name,
+          price,
+          sizes: spec.sizes && spec.sizes.length ? spec.sizes : ["S", "M", "L", "XL"],
+          colors: spec.colors && spec.colors.length ? spec.colors : [DEFAULT_COLORS[index % DEFAULT_COLORS.length]],
+          customProduct: spec.customProduct || null,
+          el: g,
+          dropEl: drop,
+          swayEl: sway,
+          liftEl: lift,
+          faceSideEl,
+          faceFrontEl,
+          customSideImg,
+          customFrontImg,
+          priceTagEl: priceTag,
+          shadowEl: floorShadow,
+          hitBtn,
+          offset: 0,
+          swayAngle: 0,
+          swayVel: 0,
+          dropAnim: null,
+          swayTimer: null
+        };
+
+        hitBtn.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse" && !isDragging && !isAddingToCart && qvPieceIndex === -1 && !infoBackdrop.classList.contains("is-open")) {
+            setHoveredPiece(pieceObj.index);
+          }
+        });
+
+        hitBtn.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "mouse" && hoveredPiece === pieceObj.index) {
+            setHoveredPiece(-1);
+          }
+        });
+
+        hitBtn.addEventListener("click", (e) => {
+          if (suppressNextClick || isDragging || isAddingToCart) {
+            e.preventDefault();
+            return;
+          }
+          if (isTouchDevice() || e.pointerType === "touch") {
+            if (tappedOncePiece !== pieceObj.index) {
+              tappedOncePiece = pieceObj.index;
+              setHoveredPiece(pieceObj.index);
+              return;
+            }
+          }
+          openQuickView(pieceObj.index);
+        });
+
+        return pieceObj;
+      }
+
+      PIECE_K_ORDER.forEach((k, i) => {
+        pieces.push(createPieceElement(i, {
+          k,
+          name: GARMENTS[k],
+          price: DEFAULT_UNIT_PRICE,
+          sizes: ["S", "M", "L", "XL"],
+          colors: [DEFAULT_COLORS[i % DEFAULT_COLORS.length]],
+          customProduct: null
+        }));
+      });
+
+      function appendCustomProductToRail(product, animateIn) {
+        const newIndex = pieces.length;
+        const p = createPieceElement(newIndex, {
+          k: newIndex % 8,
+          name: product.name,
+          price: product.price,
+          sizes: product.sizes,
+          colors: product.colors,
+          customProduct: product
+        });
+        pieces.push(p);
+        updateMetrics();
+
+        if (animateIn && !prefersReducedMotion()) {
+          p.dropEl.animate(
+            [
+              { transform: `translateY(${-36 * u}px)`, opacity: 0 },
+              { transform: "translateY(0px)", opacity: 1 }
+            ],
+            {
+              duration: 560,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both"
+            }
+          );
+          p.swayVel += 1.4;
+        }
+        return p;
+      }
+
+      async function removePieceAtIndex(pieceIdx) {
+        if (!isAdminLoggedIn) return;
+        if (pieceIdx < 0 || pieceIdx >= pieces.length) return;
+        const target = pieces[pieceIdx];
+        clearHover();
+
+        if (target.customProduct && target.customProduct.id) {
+          await deleteCustomProductFromDB(target.customProduct.id);
+        }
+
+        cartItems = cartItems.filter((item) => {
+          if (target.customProduct && item.customProduct && item.customProduct.id === target.customProduct.id) {
+            return false;
+          }
+          return true;
+        });
+        renderCart();
+
+        if (target.el && target.el.parentNode) {
+          target.el.parentNode.removeChild(target.el);
+        }
+        pieces.splice(pieceIdx, 1);
+        reindexPieces();
+        updateMetrics();
+      }
+
+      const PUBLIC_SECTION_INFO = {
+        care: {
+          kicker: "GARMENT CARE",
+          title: "Silk & Wool Care",
+          copy: "Preserving drape and lustre starts with breathable storage and gentle handling between wears.",
+          rows: [
+            "Silk & Bias Slips — Store on padded hangers away from direct sunlight; steam lightly from a distance.",
+            "Tailored Blazers & Trenches — Brush after wear with soft horsehair; specialist dry clean only.",
+            "Complimentary annual pressing and button/seam check for registered clients."
+          ],
+          actionLabel: "Inspect a Garment",
+          onAction: () => {
+            closeInfoModal();
+            openQuickView(0);
+          }
+        },
+        journal: {
+          kicker: "EDITORIAL NOTES",
+          title: "Evening & Tailoring Journal",
+          copy: "Notes from the studio on fluid movement, shoulder balance, and quiet evening dressing.",
+          rows: [
+            "Issue 04 — Why Bias-Cut Silk Moves Differently on the Rail",
+            "Issue 03 — Soft Shoulders vs. Architectural Lapels in Autumn Wool",
+            "Issue 02 — Designing Neutral Palettes: Noir, Ivory, Taupe & Oxblood"
+          ],
+          actionLabel: "Explore Collection",
+          onAction: () => {
+            closeInfoModal();
+            scrollTarget = Math.min(getMaxScroll(), gap * 5 * u);
+          }
+        },
+        contact: {
+          kicker: "CONCIERGE",
+          title: "Contact & Sizing",
+          copy: "Need size guidance between S, M, L, and XL or bespoke tailoring notes before ordering?",
+          rows: [
+            "Concierge Desk: concierge@maisonverrel.example",
+            "Response Time: Within 24 hours · Sizing support available in Quick View"
+          ],
+          actionLabel: "Open Cart",
+          onAction: () => {
+            closeInfoModal();
+            setDrawerOpen(true);
+          }
+        }
+      };
+
+      function renderAdminAddProductTab(container) {
+        let frontDataUrl = "";
+        let backDataUrl = "";
+        const selectedSizes = new Set(["S", "M", "L", "XL"]);
+        const selectedColors = [
+          { name: "Noir", hex: "#1A1716" },
+          { name: "Ivory", hex: "#F4EFE6" }
+        ];
+
+        const form = document.createElement("form");
+        form.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="prodNameInput">Product Name</label>
+              <input type="text" id="prodNameInput" class="form-input" placeholder="e.g. Emerald Draped Evening Gown" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prodPriceInput">Price (USD $)</label>
+              <input type="number" id="prodPriceInput" class="form-input" min="1" step="0.01" value="690" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <span class="form-label">Front Image</span>
+              <div class="upload-box">
+                <img id="frontPreviewImg" class="upload-preview" alt="Front preview" />
+                <label class="upload-btn-label" for="frontFileInput">Choose Front Photo</label>
+                <input type="file" id="frontFileInput" accept="image/*" style="display:none;" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">Back Image</span>
+              <div class="upload-box">
+                <img id="backPreviewImg" class="upload-preview" alt="Back preview" />
+                <label class="upload-btn-label" for="backFileInput">Choose Back Photo</label>
+                <input type="file" id="backFileInput" accept="image/*" style="display:none;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Sizes</span>
+            <div class="chip-row" id="formSizesRow"></div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Colors</span>
+            <div class="chip-row" id="formColorsRow"></div>
+            <div class="custom-color-bar">
+              <input type="color" id="customColorPicker" class="color-picker-input" value="#1E5C45" aria-label="Pick custom color" />
+              <input type="text" id="customColorName" class="form-input" style="height:34px;flex:1;" placeholder="Custom color name (e.g. Emerald)" />
+              <button type="button" class="small-btn" id="addColorBtn">+ Add Color</button>
+            </div>
+          </div>
+
+          <button type="submit" class="info-action-btn">Save Product to Admin DB</button>
+          <div class="form-status" id="formStatusMsg"></div>
+          <div class="form-error" id="formErrMsg"></div>
+        `;
+
+        container.appendChild(form);
+
+        const frontFileInput = form.querySelector("#frontFileInput");
+        const backFileInput = form.querySelector("#backFileInput");
+        const frontPreviewImg = form.querySelector("#frontPreviewImg");
+        const backPreviewImg = form.querySelector("#backPreviewImg");
+        const sizesRow = form.querySelector("#formSizesRow");
+        const colorsRow = form.querySelector("#formColorsRow");
+        const customColorPicker = form.querySelector("#customColorPicker");
+        const customColorName = form.querySelector("#customColorName");
+        const addColorBtn = form.querySelector("#addColorBtn");
+        const statusMsg = form.querySelector("#formStatusMsg");
+        const errMsg = form.querySelector("#formErrMsg");
+
+        frontFileInput.addEventListener("change", async () => {
+          const file = frontFileInput.files && frontFileInput.files[0];
+          if (!file) return;
+          frontDataUrl = await fileToDataUrl(file);
+          frontPreviewImg.src = frontDataUrl;
+          frontPreviewImg.classList.add("has-img");
+        });
+
+        backFileInput.addEventListener("change", async () => {
+          const file = backFileInput.files && backFileInput.files[0];
+          if (!file) return;
+          backDataUrl = await fileToDataUrl(file);
+          backPreviewImg.src = backDataUrl;
+          backPreviewImg.classList.add("has-img");
+        });
+
+        ["XS", "S", "M", "L", "XL", "XXL"].forEach((sz) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "toggle-chip" + (selectedSizes.has(sz) ? " is-selected" : "");
+          btn.textContent = sz;
+          btn.addEventListener("click", () => {
+            if (selectedSizes.has(sz)) {
+              if (selectedSizes.size > 1) {
+                selectedSizes.delete(sz);
+                btn.classList.remove("is-selected");
+              }
+            } else {
+              selectedSizes.add(sz);
+              btn.classList.add("is-selected");
+            }
+          });
+          sizesRow.appendChild(btn);
+        });
+
+        function renderColorChips() {
+          colorsRow.innerHTML = "";
+          selectedColors.forEach((col, idx) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "toggle-chip is-selected";
+            chip.innerHTML = `<span class="qv-color-dot" style="background:${col.hex};"></span><span>${col.name}</span><span>×</span>`;
+            chip.addEventListener("click", () => {
+              if (selectedColors.length > 1) {
+                selectedColors.splice(idx, 1);
+                renderColorChips();
+              }
+            });
+            colorsRow.appendChild(chip);
+          });
+        }
+        renderColorChips();
+
+        addColorBtn.addEventListener("click", () => {
+          const hex = customColorPicker.value || "#1A1716";
+          const label = (customColorName.value || "").trim() || hex;
+          selectedColors.push({ name: label, hex });
+          customColorName.value = "";
+          renderColorChips();
+        });
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          statusMsg.textContent = "";
+          errMsg.textContent = "";
+          if (!isAdminLoggedIn) {
+            errMsg.textContent = "Admin login required.";
+            return;
+          }
+          const nameInput = form.querySelector("#prodNameInput");
+          const priceInput = form.querySelector("#prodPriceInput");
+          const name = (nameInput.value || "").trim();
+          const price = Math.max(1, parseFloat(priceInput.value) || DEFAULT_UNIT_PRICE);
+
+          if (!name) {
+            errMsg.textContent = "Please enter a product name.";
+            return;
+          }
+          if (!frontDataUrl) {
+            errMsg.textContent = "Please choose a Front photo.";
+            return;
+          }
+
+          const finalBackImage = backDataUrl || frontDataUrl;
+          const productRecord = {
+            id: `custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            name,
+            price,
+            frontImage: frontDataUrl,
+            backImage: finalBackImage,
+            sizes: Array.from(selectedSizes),
+            colors: selectedColors.slice(),
+            createdAt: Date.now()
+          };
+
+          await saveCustomProductToDB(productRecord);
+          const createdPiece = appendCustomProductToRail(productRecord, true);
+          scrollTarget = Math.max(0, Math.min(getMaxScroll(), (start + createdPiece.index * gap) * u - pageWidth * 0.35));
+          closeInfoModal();
+        });
+      }
+
+      function renderAdminRemoveProductTab(container) {
+        const desc = document.createElement("p");
+        desc.className = "info-copy";
+        desc.textContent = "Owner-only product removal. Custom products are permanently deleted from IndexedDB.";
+        container.appendChild(desc);
+
+        const listWrap = document.createElement("div");
+        listWrap.className = "search-results";
+        container.appendChild(listWrap);
+
+        function refreshList() {
+          listWrap.innerHTML = "";
+          if (!pieces.length) {
+            const empty = document.createElement("div");
+            empty.className = "info-row";
+            empty.textContent = "No products on the rail.";
+            listWrap.appendChild(empty);
+            return;
+          }
+          pieces.forEach((p, idx) => {
+            const row = document.createElement("div");
+            row.className = "search-item";
+            const badge = p.customProduct ? "Custom · Saved in DB" : "Catalog Piece";
+            row.innerHTML = `
+              <div>
+                <div class="search-item-title">${p.name}</div>
+                <div class="search-item-meta">${badge} · ${formatCurrency(p.price)}</div>
+              </div>
+              <button type="button" class="remove-item-cta">Remove</button>
+            `;
+            row.querySelector(".remove-item-cta").addEventListener("click", async () => {
+              await removePieceAtIndex(idx);
+              refreshList();
+            });
+            listWrap.appendChild(row);
+          });
+        }
+        refreshList();
+      }
+
+      async function renderAdminDataTab(container) {
+        const savedCustom = await loadCustomProductsFromDB();
+        const savedOrders = await loadOrdersFromAdminDB();
+
+        const summaryBox = document.createElement("div");
+        summaryBox.className = "admin-cred-card";
+        summaryBox.innerHTML = `
+          <div class="admin-cred-line">
+            <span>Total Active Rail Products:</span>
+            <span class="admin-code-pill">${pieces.length}</span>
+          </div>
+          <div class="admin-cred-line">
+            <span>Custom Products in Permanent DB:</span>
+            <span class="admin-code-pill">${savedCustom.length}</span>
+          </div>
+          <div class="admin-cred-line">
+            <span>Total Customer Orders in DB:</span>
+            <span class="admin-code-pill">${savedOrders.length}</span>
+          </div>
+        `;
+        container.appendChild(summaryBox);
+
+        const dataList = document.createElement("div");
+        dataList.className = "search-results";
+
+        if (savedOrders.length) {
+          savedOrders.slice().reverse().forEach((ord) => {
+            const row = document.createElement("div");
+            row.className = "info-row";
+            const itemsDetail = (ord.items || [])
+              .map((i) => `${i.name} — Color: ${i.color || "Standard"} · Size: ${i.size} · Qty: ${i.qty}`)
+              .join("<br />");
+            const payInfo = ord.paymentMethod === "Online Card"
+              ? `Online Card${ord.cardLastFour ? ` (•••• ${ord.cardLastFour})` : ""}`
+              : "Cash";
+            const dateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString() : "";
+            row.innerHTML = `
+              <div><strong>Order ${ord.id}</strong> · Total: <strong>${formatCurrency(ord.total)}</strong> · Payment: <strong>${payInfo}</strong></div>
+              <div class="search-item-meta">Customer: <strong>${ord.customerName || "Guest"}</strong> · Contact: ${ord.customerContact || "N/A"} · ${dateStr}</div>
+              <div style="margin-top:6px;">${itemsDetail}</div>
+            `;
+            dataList.appendChild(row);
+          });
+        } else {
+          const noOrd = document.createElement("div");
+          noOrd.className = "info-row";
+          noOrd.textContent = "No customer orders recorded yet.";
+          dataList.appendChild(noOrd);
+        }
+
+        container.appendChild(dataList);
+      }
+
+      function renderAdminSecurityTab(container) {
+        const changeForm = document.createElement("form");
+        changeForm.innerHTML = `
+          <div class="form-field">
+            <label class="form-label" for="verifyCurrentPassInput">Current Password</label>
+            <input type="password" id="verifyCurrentPassInput" class="form-input" placeholder="Enter current password" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="newAdminIdInput">New Admin ID</label>
+              <input type="text" id="newAdminIdInput" class="form-input" value="${adminCreds.adminId}" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="newAdminPassInput">New Password</label>
+              <input type="text" id="newAdminPassInput" class="form-input" value="${adminCreds.password}" required />
+            </div>
+          </div>
+          <div class="admin-actions-row">
+            <button type="submit" class="info-action-btn">Save New ID &amp; Password</button>
+            <button type="button" class="info-secondary-btn" id="genBothNewBtn">Generate Random Pair</button>
+          </div>
+          <div class="form-status" id="credSaveStatus"></div>
+          <div class="form-error" id="credSaveError"></div>
+        `;
+        container.appendChild(changeForm);
+
+        const verifyCurrentPassInput = changeForm.querySelector("#verifyCurrentPassInput");
+        const newIdInput = changeForm.querySelector("#newAdminIdInput");
+        const newPassInput = changeForm.querySelector("#newAdminPassInput");
+        const credSaveStatus = changeForm.querySelector("#credSaveStatus");
+        const credSaveError = changeForm.querySelector("#credSaveError");
+
+        changeForm.querySelector("#genBothNewBtn").addEventListener("click", () => {
+          newIdInput.value = generateRandomAdminId();
+          newPassInput.value = generateRandomPassword();
+          credSaveError.textContent = "";
+          credSaveStatus.textContent = "New random ID & password generated—enter current password and save.";
+        });
+
+        changeForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          credSaveStatus.textContent = "";
+          credSaveError.textContent = "";
+          if ((verifyCurrentPassInput.value || "") !== adminCreds.password) {
+            credSaveError.textContent = "Current password does not match.";
+            return;
+          }
+          const updatedId = (newIdInput.value || "").trim();
+          const updatedPass = (newPassInput.value || "").trim();
+          if (!updatedId || updatedPass.length < 4) {
+            credSaveError.textContent = "Enter a valid Admin ID and password (min 4 characters).";
+            return;
+          }
+          adminCreds = await saveAdminCredentialsToDB(updatedId, updatedPass);
+          verifyCurrentPassInput.value = "";
+          credSaveStatus.textContent = "Admin ID and password updated in IndexedDB.";
+        });
+      }
+
+      async function openAdminPortalModal(navLinkEl, utilLinkEl) {
+        if (qvPieceIndex !== -1 && !isAddingToCart) {
+          closeQuickView(false);
+        }
+        if (document.body.classList.contains("drawer-open")) {
+          setDrawerOpen(false);
+        }
+        if (navLinkEl) setActiveNav(navLinkEl);
+        if (utilLinkEl) setActiveUtility(utilLinkEl);
+
+        if (!adminCreds) {
+          adminCreds = await getOrCreateAdminCredentials();
+        }
+
+        infoKicker.textContent = isAdminLoggedIn ? "ADMIN PORTAL · OWNER SESSION" : "ADMIN PORTAL · OWNER LOGIN";
+        infoTitle.textContent = isAdminLoggedIn ? "Owner Admin Portal" : "Admin Login";
+        infoContent.innerHTML = "";
+
+        if (!isAdminLoggedIn) {
+          const desc = document.createElement("p");
+          desc.className = "info-copy";
+          desc.textContent = "Only the store owner can sign in here to add/remove products and view customer order data.";
+          infoContent.appendChild(desc);
+
+          const credCard = document.createElement("div");
+          credCard.className = "admin-cred-card";
+          credCard.innerHTML = `
+            <div class="admin-cred-line">
+              <span>Generated / Saved Admin ID:</span>
+              <span class="admin-code-pill" id="displayAdminId">${adminCreds.adminId}</span>
+            </div>
+            <div class="admin-cred-line">
+              <span>Generated / Saved Password:</span>
+              <span class="admin-code-pill" id="displayAdminPass">${adminCreds.password}</span>
+            </div>
+          `;
+          infoContent.appendChild(credCard);
+
+          const genRow = document.createElement("div");
+          genRow.className = "admin-actions-row";
+          genRow.innerHTML = `
+            <button type="button" class="info-secondary-btn" id="regenRandomBtn">New Random ID &amp; Pass</button>
+            <button type="button" class="info-secondary-btn" id="fillCredsBtn">Auto-Fill Login</button>
+          `;
+          infoContent.appendChild(genRow);
+
+          const loginForm = document.createElement("form");
+          loginForm.innerHTML = `
+            <div class="form-field">
+              <label class="form-label" for="loginAdminId">Admin ID</label>
+              <input type="text" id="loginAdminId" class="form-input" value="${adminCreds.adminId}" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="loginAdminPass">Password</label>
+              <input type="password" id="loginAdminPass" class="form-input" value="${adminCreds.password}" required />
+            </div>
+            <button type="submit" class="info-action-btn">Login to Admin Portal</button>
+            <div class="form-error" id="loginErrorMsg"></div>
+          `;
+          infoContent.appendChild(loginForm);
+
+          const regenRandomBtn = infoContent.querySelector("#regenRandomBtn");
+          const fillCredsBtn = infoContent.querySelector("#fillCredsBtn");
+          const loginIdInput = infoContent.querySelector("#loginAdminId");
+          const loginPassInput = infoContent.querySelector("#loginAdminPass");
+          const displayAdminId = infoContent.querySelector("#displayAdminId");
+          const displayAdminPass = infoContent.querySelector("#displayAdminPass");
+          const loginErrorMsg = infoContent.querySelector("#loginErrorMsg");
+
+          regenRandomBtn.addEventListener("click", async () => {
+            adminCreds = await saveAdminCredentialsToDB(generateRandomAdminId(), generateRandomPassword());
+            displayAdminId.textContent = adminCreds.adminId;
+            displayAdminPass.textContent = adminCreds.password;
+            loginIdInput.value = adminCreds.adminId;
+            loginPassInput.value = adminCreds.password;
+            loginErrorMsg.textContent = "";
+          });
+
+          fillCredsBtn.addEventListener("click", () => {
+            loginIdInput.value = adminCreds.adminId;
+            loginPassInput.value = adminCreds.password;
+            loginErrorMsg.textContent = "";
+          });
+
+          loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const enteredId = (loginIdInput.value || "").trim();
+            const enteredPass = loginPassInput.value || "";
+            if (enteredId === adminCreds.adminId && enteredPass === adminCreds.password) {
+              isAdminLoggedIn = true;
+              activeAdminTab = "add";
+              openAdminPortalModal(navLinkEl, utilLinkEl);
+            } else {
+              loginErrorMsg.textContent = "Invalid Admin ID or Password.";
+            }
+          });
+        } else {
+          const tabsBar = document.createElement("div");
+          tabsBar.className = "admin-tabs";
+          const tabDefs = [
+            { id: "add", label: "+ Add Product" },
+            { id: "remove", label: "− Remove Product" },
+            { id: "data", label: "Store Data & Orders" },
+            { id: "security", label: "Change ID & Password" }
+          ];
+
+          const bodySlot = document.createElement("div");
+
+          function switchTab(tabId) {
+            activeAdminTab = tabId;
+            tabsBar.querySelectorAll(".admin-tab-btn").forEach((b) => {
+              b.classList.toggle("is-active", b.dataset.tab === tabId);
+            });
+            bodySlot.innerHTML = "";
+            if (tabId === "add") {
+              renderAdminAddProductTab(bodySlot);
+            } else if (tabId === "remove") {
+              renderAdminRemoveProductTab(bodySlot);
+            } else if (tabId === "data") {
+              renderAdminDataTab(bodySlot);
+            } else if (tabId === "security") {
+              renderAdminSecurityTab(bodySlot);
+            }
+          }
+
+          tabDefs.forEach((t) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "admin-tab-btn" + (activeAdminTab === t.id ? " is-active" : "");
+            btn.dataset.tab = t.id;
+            btn.textContent = t.label;
+            btn.addEventListener("click", () => switchTab(t.id));
+            tabsBar.appendChild(btn);
+          });
+
+          const logoutBtn = document.createElement("button");
+          logoutBtn.type = "button";
+          logoutBtn.className = "admin-tab-btn";
+          logoutBtn.textContent = "Logout";
+          logoutBtn.addEventListener("click", () => {
+            isAdminLoggedIn = false;
+            activeAdminTab = "add";
+            openAdminPortalModal(navLinkEl, utilLinkEl);
+          });
+          tabsBar.appendChild(logoutBtn);
+
+          infoContent.appendChild(tabsBar);
+          infoContent.appendChild(bodySlot);
+          switchTab(activeAdminTab);
+        }
+
+        infoBackdrop.classList.add("is-open");
+      }
+
+      function applyActiveSheetUrls() {
+        pieces.forEach((p) => {
+          if (!p.customProduct) {
+            if (p.faceSideEl) p.faceSideEl.style.backgroundImage = `url("${activeSheetUrls.side}")`;
+            if (p.faceFrontEl) p.faceFrontEl.style.backgroundImage = `url("${activeSheetUrls.front}")`;
+          }
+        });
+        qvFaceFront.style.backgroundImage = `url("${activeSheetUrls.front}")`;
+        qvFaceBack.style.backgroundImage = `url("${activeSheetUrls.back}")`;
+        renderCart();
+      }
+
+      qvFaceFront.style.backgroundImage = `url("${activeSheetUrls.front}")`;
+      qvFaceBack.style.backgroundImage = `url("${activeSheetUrls.back}")`;
+
+      function applyFaceCrop(el, view, k, scalePx) {
+        const [y, h, hookX] = CROPS[view][k % CROPS[view].length];
+        const w = 340 * scalePx;
+        const height = (h + 6) * scalePx;
+        const left = -170 * scalePx;
+        const bgW = 1360 * scalePx;
+        const bgX = -(hookX - 170) * scalePx;
+        const bgY = -y * scalePx;
+
+        el.style.backgroundImage = `url("${activeSheetUrls[view]}")`;
+        el.style.width = `${w}px`;
+        el.style.height = `${height}px`;
+        el.style.left = `${left}px`;
+        el.style.top = "0px";
+        el.style.backgroundSize = `${bgW}px auto`;
+        el.style.backgroundPosition = `${bgX}px ${bgY}px`;
+      }
+
+      function applyCustomRailImageCrop(imgEl, scalePx) {
+        const ratio = scalePx / 0.385;
+        const w = 122 * ratio;
+        const h = 212 * ratio;
+        imgEl.style.width = `${w}px`;
+        imgEl.style.height = `${h}px`;
+        imgEl.style.left = `${-w / 2}px`;
+        imgEl.style.top = "0px";
+      }
+
+      function readCssNumber(propName, fallback) {
+        const raw = getComputedStyle(document.documentElement).getPropertyValue(propName).trim();
+        const val = parseFloat(raw);
+        return Number.isFinite(val) ? val : fallback;
+      }
+
+      function updateMetrics() {
+        const rect = pageEl.getBoundingClientRect();
+        const w = rect.width || window.innerWidth;
+        const h = rect.height || window.innerHeight;
+        if (!w || !h) return false;
+
+        pageWidth = w;
+        pageHeight = h;
+
+        const isPhone = w <= 820;
+        document.body.classList.toggle("is-phone", isPhone);
+
+        if (isPhone) {
+          u = Math.min(w / 390, h / 780);
+        } else {
+          u = Math.min(w / 1440, h / 900);
+        }
+
+        document.documentElement.style.setProperty("--u", `${u}px`);
+
+        railTop = readCssNumber("--rail-top", isPhone ? 182 : 218);
+        railSag = readCssNumber("--rail-sag", isPhone ? 22 : 46);
+        gap = readCssNumber("--gap", isPhone ? 76 : 118);
+        gs = readCssNumber("--gs", isPhone ? 0.24 : 0.385);
+        start = readCssNumber("--start", isPhone ? 42 : 106);
+
+        const s = gs * u;
+        pieces.forEach((p) => {
+          if (p.customProduct) {
+            if (p.customSideImg) applyCustomRailImageCrop(p.customSideImg, s);
+            if (p.customFrontImg) applyCustomRailImageCrop(p.customFrontImg, s);
+          } else {
+            if (p.faceSideEl) applyFaceCrop(p.faceSideEl, "side", p.k, s);
+            if (p.faceFrontEl) applyFaceCrop(p.faceFrontEl, "front", p.k, s);
+          }
+
+          const sideCrop = CROPS.side[p.k % CROPS.side.length];
+          const hitHeight = p.customProduct ? (212 * (s / 0.385)) : ((sideCrop[1] + 6) * s);
+          const hitWidth = gap * u;
+          p.hitBtn.style.width = `${hitWidth}px`;
+          p.hitBtn.style.height = `${hitHeight}px`;
+          p.hitBtn.style.left = `${-hitWidth / 2}px`;
+
+          const shadowW = 100 * (gs / 0.48) * u;
+          const shadowH = 14 * u;
+          p.shadowEl.style.width = `${shadowW}px`;
+          p.shadowEl.style.height = `${shadowH}px`;
+          p.shadowEl.style.left = `${-shadowW / 2}px`;
+          p.shadowEl.style.top = `${hitHeight + 4 * u}px`;
+        });
+
+        renderRailCurve();
+        clampScrollTarget();
+        return true;
+      }
+
+      function railY(x) {
+        const halfW = pageWidth / 2 || 1;
+        const t = (x - pageWidth / 2) / halfW;
+        return (railTop + railSag * (1 - t * t)) * u;
+      }
+
+      function renderRailCurve() {
+        const w = pageWidth;
+        const y0 = railY(0);
+        const yMid = railY(w / 2);
+        const yc = 2 * yMid - y0;
+        const d = `M 0 ${y0} Q ${w / 2} ${yc} ${w} ${y0}`;
+
+        railShadowPath.setAttribute("d", d);
+        railShadowPath.setAttribute("stroke-width", String(3 * u));
+        railShadowPath.setAttribute("transform", `translate(0, ${4 * u})`);
+
+        railMainPath.setAttribute("d", d);
+        railMainPath.setAttribute("stroke-width", String(5.2 * u));
+        railMainPath.setAttribute("transform", "");
+
+        railHighlightPath.setAttribute("d", d);
+        railHighlightPath.setAttribute("stroke-width", String(1.1 * u));
+        railHighlightPath.setAttribute("transform", `translate(0, ${-1.3 * u})`);
+      }
+
+      function getMaxScroll() {
+        const count = Math.max(1, pieces.length);
+        return Math.max(0, (2 * start + (count - 1) * gap) * u - pageWidth);
+      }
+
+      function clampScrollTarget() {
+        const maxS = getMaxScroll();
+        if (scrollTarget < 0) scrollTarget = 0;
+        if (scrollTarget > maxS) scrollTarget = maxS;
+      }
+
+      function setHoveredPiece(idx) {
+        if (hoveredPiece === idx) return;
+        if (hoveredPiece >= 0 && pieces[hoveredPiece]) {
+          pieces[hoveredPiece].el.classList.remove("hov");
+        }
+        hoveredPiece = idx;
+        if (hoveredPiece >= 0 && pieces[hoveredPiece]) {
+          pieces[hoveredPiece].el.classList.add("hov");
+          footerLeftEl.classList.add("has-hover");
+          hoverMetaNameEl.textContent = pieces[hoveredPiece].name;
+          hoverMetaPriceEl.textContent = formatCurrency(pieces[hoveredPiece].price);
+        } else {
+          footerLeftEl.classList.remove("has-hover");
+        }
+      }
+
+      function clearHover() {
+        setHoveredPiece(-1);
+        tappedOncePiece = -1;
+      }
+
+      function setActiveNav(linkEl) {
+        [navHomeEl, navContactEl].forEach((a) => {
+          a.classList.toggle("is-active", a === linkEl);
+        });
+      }
+
+      function setActiveUtility(linkEl) {
+        [utilCareEl, utilJournalEl, utilAdminEl].forEach((a) => {
+          a.classList.toggle("is-active", a === linkEl);
+        });
+      }
+
+      function openSectionModal(key, navLinkEl, utilLinkEl) {
+        if (qvPieceIndex !== -1 && !isAddingToCart) {
+          closeQuickView(false);
+        }
+        if (document.body.classList.contains("drawer-open")) {
+          setDrawerOpen(false);
+        }
+        if (navLinkEl) setActiveNav(navLinkEl);
+        if (utilLinkEl) setActiveUtility(utilLinkEl);
+
+        const data = PUBLIC_SECTION_INFO[key];
+        if (!data) return;
+
+        infoKicker.textContent = data.kicker;
+        infoTitle.textContent = data.title;
+        infoContent.innerHTML = "";
+
+        const copyP = document.createElement("p");
+        copyP.className = "info-copy";
+        copyP.textContent = data.copy;
+        infoContent.appendChild(copyP);
+
+        const listDiv = document.createElement("div");
+        listDiv.className = "info-list";
+        data.rows.forEach((text) => {
+          const row = document.createElement("div");
+          row.className = "info-row";
+          row.textContent = text;
+          listDiv.appendChild(row);
+        });
+        infoContent.appendChild(listDiv);
+
+        const actionBtn = document.createElement("button");
+        actionBtn.type = "button";
+        actionBtn.className = "info-action-btn";
+        actionBtn.textContent = data.actionLabel;
+        actionBtn.addEventListener("click", data.onAction);
+        infoContent.appendChild(actionBtn);
+
+        infoBackdrop.classList.add("is-open");
+      }
+
+      function openSearchModal() {
+        if (qvPieceIndex !== -1 && !isAddingToCart) {
+          closeQuickView(false);
+        }
+        if (document.body.classList.contains("drawer-open")) {
+          setDrawerOpen(false);
+        }
+
+        infoKicker.textContent = "SEARCH THE RAIL";
+        infoTitle.textContent = "Find a Piece";
+        infoContent.innerHTML = "";
+
+        const wrap = document.createElement("div");
+        wrap.className = "search-input-wrap";
+        const input = document.createElement("input");
+        input.type = "search";
+        input.className = "search-input";
+        input.placeholder = "Search blazer, trench, slip, gown or custom piece...";
+        input.setAttribute("aria-label", "Search garments");
+        wrap.appendChild(input);
+        infoContent.appendChild(wrap);
+
+        const resultsDiv = document.createElement("div");
+        resultsDiv.className = "search-results";
+        infoContent.appendChild(resultsDiv);
+
+        function renderSearch(query) {
+          const q = query.trim().toLowerCase();
+          resultsDiv.innerHTML = "";
+          const matches = pieces.filter((p) => !q || p.name.toLowerCase().includes(q));
+          if (!matches.length) {
+            const empty = document.createElement("div");
+            empty.className = "info-row";
+            empty.textContent = `No pieces matched "${query}".`;
+            resultsDiv.appendChild(empty);
+            return;
+          }
+
+          matches.slice(0, 16).forEach((p) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "search-item";
+            btn.innerHTML = `
+              <div>
+                <div class="search-item-title">${p.name}</div>
+                <div class="search-item-meta">Piece ${p.index + 1} of ${pieces.length} · ${formatCurrency(p.price)}</div>
+              </div>
+              <span class="search-item-cta">Inspect</span>
+            `;
+            btn.addEventListener("click", () => {
+              closeInfoModal();
+              scrollTarget = Math.max(0, Math.min(getMaxScroll(), (start + p.index * gap) * u - pageWidth * 0.35));
+              openQuickView(p.index);
+            });
+            resultsDiv.appendChild(btn);
+          });
+        }
+
+        input.addEventListener("input", () => renderSearch(input.value));
+        renderSearch("");
+        infoBackdrop.classList.add("is-open");
+        setTimeout(() => input.focus(), 40);
+      }
+
+      function closeInfoModal() {
+        infoBackdrop.classList.remove("is-open");
+      }
+
+      infoClose.addEventListener("click", closeInfoModal);
+      infoBackdrop.addEventListener("click", (e) => {
+        if (e.target === infoBackdrop) closeInfoModal();
+      });
+
+      function goHome() {
+        closeInfoModal();
+        if (qvPieceIndex !== -1 && !isAddingToCart) {
+          closeQuickView(false);
+        }
+        if (document.body.classList.contains("drawer-open")) {
+          setDrawerOpen(false);
+        }
+        clearHover();
+        scrollTarget = 0;
+        clampScrollTarget();
+        setActiveNav(navHomeEl);
+        setActiveUtility(null);
+      }
+
+      wordmarkEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        goHome();
+      });
+
+      navHomeEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        goHome();
+      });
+
+      navContactEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        openSectionModal("contact", navContactEl, null);
+      });
+
+      utilCareEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        openSectionModal("care", null, utilCareEl);
+      });
+
+      utilJournalEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        openSectionModal("journal", null, utilJournalEl);
+      });
+
+      utilAdminEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        openAdminPortalModal(null, utilAdminEl);
+      });
+
+      searchPill.addEventListener("click", () => {
+        openSearchModal();
+      });
+
+      accountBtn.addEventListener("click", () => {
+        openAdminPortalModal(null, utilAdminEl);
+      });
+
+      shopLinkEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeInfoModal();
+        setActiveNav(navHomeEl);
+        scrollTarget = Math.min(getMaxScroll(), gap * 4 * u);
+        clampScrollTarget();
+      });
+
+      railZone.addEventListener("pointerdown", (e) => {
+        if (qvPieceIndex !== -1 || isAddingToCart || infoBackdrop.classList.contains("is-open")) return;
+        isPointerDown = true;
+        isDragging = false;
+        dragStartX = e.clientX;
+        dragStartScrollTarget = scrollTarget;
+        dragSamples = [{ x: e.clientX, t: performance.now() }];
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - dragStartX;
+        if (!isDragging && Math.abs(dx) > 6) {
+          isDragging = true;
+          railZone.classList.add("is-dragging");
+          clearHover();
+        }
+        if (isDragging) {
+          scrollTarget = dragStartScrollTarget - dx * 1.15;
+          clampScrollTarget();
+          const now = performance.now();
+          dragSamples.push({ x: e.clientX, t: now });
+          if (dragSamples.length > 6) dragSamples.shift();
+        }
+      });
+
+      function endPointerDrag() {
+        if (!isPointerDown) return;
+        if (isDragging) {
+          const now = performance.now();
+          const recent = dragSamples.filter((s) => now - s.t <= 120);
+          let velPxPerMs = 0;
+          if (recent.length >= 2) {
+            const first = recent[0];
+            const last = recent[recent.length - 1];
+            const dtMs = Math.max(1, last.t - first.t);
+            velPxPerMs = (last.x - first.x) / dtMs;
+          }
+          scrollTarget -= velPxPerMs * 260;
+          clampScrollTarget();
+          suppressNextClick = true;
+          setTimeout(() => {
+            suppressNextClick = false;
+          }, 50);
+        }
+        isPointerDown = false;
+        isDragging = false;
+        railZone.classList.remove("is-dragging");
+      }
+
+      window.addEventListener("pointerup", endPointerDrag);
+      window.addEventListener("pointercancel", endPointerDrag);
+
+      window.addEventListener("wheel", (e) => {
+        if (qvPieceIndex !== -1 || infoBackdrop.classList.contains("is-open")) return;
+        if (drawerEl.contains(e.target) && document.body.classList.contains("drawer-open")) return;
+        e.preventDefault();
+        const dominant = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY * 0.9;
+        scrollTarget += dominant;
+        clampScrollTarget();
+      }, { passive: false });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (infoBackdrop.classList.contains("is-open")) {
+            closeInfoModal();
+            return;
+          }
+          if (qvPieceIndex !== -1 && !isAddingToCart) {
+            closeQuickView(true);
+            return;
+          }
+          if (document.body.classList.contains("drawer-open")) {
+            setDrawerOpen(false);
+            return;
+          }
+        }
+        if (qvPieceIndex === -1 && !document.body.classList.contains("drawer-open") && !infoBackdrop.classList.contains("is-open")) {
+          if (e.key === "ArrowRight") {
+            scrollTarget += gap * u;
+            clampScrollTarget();
+          } else if (e.key === "ArrowLeft") {
+            scrollTarget -= gap * u;
+            clampScrollTarget();
+          }
+        }
+      });
+
+      function getQvScale() {
+        const isPhone = document.body.classList.contains("is-phone");
+        if (!isPhone) {
+          return 0.85 * u;
+        }
+        const p = pieces[qvPieceIndex];
+        const k = p ? p.k : 0;
+        const frontH = (CROPS.front[k % CROPS.front.length][1] + 6);
+        const backH = (CROPS.back[k % CROPS.back.length][1] + 6);
+        const maxSheetH = Math.max(frontH, backH);
+        const hookTop = 58 * u;
+        const panelTopEstimate = pageHeight - 310 * u;
+        const availH = Math.max(110 * u, panelTopEstimate - hookTop - 14 * u);
+        const maxScaleByHeight = availH / maxSheetH;
+        return Math.min(0.38 * u, maxScaleByHeight);
+      }
+
+      function renderQvSizesAndColors(p) {
+        qvSizes.innerHTML = "";
+        const availableSizes = p.sizes && p.sizes.length ? p.sizes : ["S", "M", "L", "XL"];
+        qvSelectedSize = availableSizes[0];
+        availableSizes.forEach((sz, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "qv-size-btn" + (idx === 0 ? " is-selected" : "");
+          btn.dataset.size = sz;
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(idx === 0));
+          btn.textContent = sz;
+          btn.addEventListener("click", () => {
+            qvSelectedSize = sz;
+            qvSizes.querySelectorAll(".qv-size-btn").forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("is-selected", active);
+              b.setAttribute("aria-checked", String(active));
+            });
+          });
+          qvSizes.appendChild(btn);
+        });
+
+        qvColors.innerHTML = "";
+        const availableColors = p.colors && p.colors.length ? p.colors : [DEFAULT_COLORS[0]];
+        qvSelectedColor = availableColors[0].name;
+        availableColors.forEach((col, idx) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "qv-color-chip" + (idx === 0 ? " is-selected" : "");
+          chip.innerHTML = `<span class="qv-color-dot" style="background:${col.hex};"></span><span>${col.name}</span>`;
+          chip.addEventListener("click", () => {
+            qvSelectedColor = col.name;
+            qvColors.querySelectorAll(".qv-color-chip").forEach((c) => c.classList.remove("is-selected"));
+            chip.classList.add("is-selected");
+          });
+          qvColors.appendChild(chip);
+        });
+      }
+
+      function layoutQvGarment() {
+        if (qvPieceIndex < 0) return;
+        const p = pieces[qvPieceIndex];
+        const isPhone = document.body.classList.contains("is-phone");
+        const s = getQvScale();
+        const hookX = isPhone ? (pageWidth / 2) : (440 * u);
+        const hookY = isPhone ? (58 * u) : (62 * u);
+
+        if (p.customProduct) {
+          qvFaceFront.classList.remove("is-active");
+          qvFaceBack.classList.remove("is-active");
+          qvFaceFront.style.opacity = "0";
+          qvFaceBack.style.opacity = "0";
+
+          qvCustomFront.style.display = "block";
+          qvCustomBack.style.display = "block";
+          qvCustomFront.src = p.customProduct.frontImage;
+          qvCustomBack.src = p.customProduct.backImage || p.customProduct.frontImage;
+
+          const cw = 340 * s;
+          const ch = 540 * s;
+          [qvCustomFront, qvCustomBack].forEach((imgEl) => {
+            imgEl.style.width = `${cw}px`;
+            imgEl.style.height = `${ch}px`;
+            imgEl.style.left = `${-cw / 2}px`;
+            imgEl.style.top = "0px";
+          });
+        } else {
+          qvCustomFront.style.display = "none";
+          qvCustomBack.style.display = "none";
+          applyFaceCrop(qvFaceFront, "front", p.k, s);
+          applyFaceCrop(qvFaceBack, "back", p.k, s);
+        }
+
+        qvRod.style.left = `${hookX - (0.75 * u)}px`;
+        qvRod.style.top = "0px";
+        qvRod.style.height = `${hookY}px`;
+
+        qvImg.style.left = `${hookX}px`;
+        qvImg.style.top = `${hookY}px`;
+      }
+
+      function syncQvFaces() {
+        const p = qvPieceIndex >= 0 ? pieces[qvPieceIndex] : null;
+        if (p && p.customProduct) {
+          qvCustomFront.style.opacity = qvActiveView === "front" ? "1" : "0";
+          qvCustomBack.style.opacity = qvActiveView === "back" ? "1" : "0";
+        } else {
+          qvFaceFront.classList.toggle("is-active", qvActiveView === "front");
+          qvFaceBack.classList.toggle("is-active", qvActiveView === "back");
+          qvFaceFront.style.opacity = qvActiveView === "front" ? "1" : "0";
+          qvFaceBack.style.opacity = qvActiveView === "back" ? "1" : "0";
+        }
+        tabFront.classList.toggle("is-active", qvActiveView === "front");
+        tabFront.setAttribute("aria-selected", String(qvActiveView === "front"));
+        tabBack.classList.toggle("is-active", qvActiveView === "back");
+        tabBack.setAttribute("aria-selected", String(qvActiveView === "back"));
+      }
+
+      function getPieceCurrentScreenRect(pieceIndex, preferFront) {
+        const p = pieces[pieceIndex];
+        const s = gs * u;
+        const useFront = preferFront || p.el.classList.contains("hov");
+        const view = useFront ? "front" : "back";
+        const [y, h, hookX] = CROPS[view][p.k % CROPS[view].length];
+        const gRect = p.el.getBoundingClientRect();
+        const liftOffset = p.el.classList.contains("hov") ? 8 * u : 0;
+        const scaleFactor = p.el.classList.contains("hov") ? 1.12 : 1;
+
+        const left = gRect.left + (-170 * s) * scaleFactor;
+        const top = gRect.top + liftOffset;
+        const width = 340 * s * scaleFactor;
+        const height = p.customProduct ? (212 * (s / 0.385)) * scaleFactor : (h + 6) * s * scaleFactor;
+
+        return { left, top, width, height, hookX, y, h, view };
+      }
+
+      function openQuickView(pieceIndex) {
+        const p = pieces[pieceIndex];
+        if (!p) return;
+        qvPieceIndex = pieceIndex;
+        qvActiveView = "front";
+
+        renderQvSizesAndColors(p);
+
+        qvAddBtn.classList.remove("is-adding");
+        qvAddBtn.disabled = false;
+        qvAddBtn.innerHTML = "Add to cart";
+
+        qvCounter.textContent = `${pieceIndex + 1} / ${pieces.length}`;
+        qvName.textContent = p.name;
+        qvPrice.textContent = formatCurrency(p.price);
+        qvMetaName.textContent = p.name;
+        qvPdpLink.href = `#product-${pieceIndex}`;
+
+        layoutQvGarment();
+        syncQvFaces();
+
+        const token = ++qvAnimToken;
+        const sourceRect = getPieceCurrentScreenRect(pieceIndex, p.el.classList.contains("hov"));
+        const isPhone = document.body.classList.contains("is-phone");
+        const targetHookX = isPhone ? (pageWidth / 2) : (440 * u);
+        const targetHookY = isPhone ? (58 * u) : (62 * u);
+        const targetScale = getQvScale();
+        const baseRailScale = gs * u;
+
+        const refH = p.customProduct ? 540 : (CROPS[sourceRect.view][p.k % CROPS[sourceRect.view].length][1] + 6);
+        const startScale = (sourceRect.height || 1) / (refH * targetScale) * (baseRailScale / targetScale);
+        const safeStartScale = Math.max(0.15, Math.min(2, startScale));
+
+        const startLeft = targetHookX - (170 * targetScale) * safeStartScale;
+        const startTop = targetHookY;
+
+        document.body.classList.add("qv-open");
+        pieces.forEach((item) => item.el.classList.remove("qv-hidden"));
+        p.el.classList.add("qv-hidden");
+
+        qvImg.getAnimations().forEach((anim) => anim.cancel());
+
+        if (prefersReducedMotion()) {
+          qvImg.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+          qvImg.style.opacity = "1";
+          return;
+        }
+
+        const dx = sourceRect.left - startLeft;
+        const dy = sourceRect.top - startTop;
+
+        const anim = qvImg.animate(
+          [
+            {
+              transform: `translate3d(${dx}px, ${dy}px, 0px) scale(${safeStartScale})`,
+              opacity: 0.6
+            },
+            {
+              transform: "translate3d(0px, 0px, 0px) scale(1)",
+              opacity: 1
+            }
+          ],
+          {
+            duration: 700,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards"
+          }
+        );
+
+        anim.onfinish = () => {
+          if (token !== qvAnimToken) return;
+          qvImg.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+          qvImg.style.opacity = "1";
+        };
+      }
+
+      function closeQuickView(withReturnFlight) {
+        if (qvPieceIndex < 0) return;
+        const idx = qvPieceIndex;
+        const p = pieces[idx];
+        const token = ++qvAnimToken;
+
+        qvImg.getAnimations().forEach((anim) => anim.cancel());
+
+        if (!withReturnFlight || prefersReducedMotion() || !p) {
+          qvPieceIndex = -1;
+          document.body.classList.remove("qv-open");
+          if (p) p.el.classList.remove("qv-hidden");
+          clearHover();
+          return;
+        }
+
+        const sourceRect = getPieceCurrentScreenRect(idx, false);
+        const isPhone = document.body.classList.contains("is-phone");
+        const targetHookX = isPhone ? (pageWidth / 2) : (440 * u);
+        const targetHookY = isPhone ? (58 * u) : (62 * u);
+        const targetScale = getQvScale();
+        const baseRailScale = gs * u;
+
+        const refH = p.customProduct ? 540 : (CROPS.side[p.k % CROPS.side.length][1] + 6);
+        const endScale = Math.max(0.15, Math.min(2, (sourceRect.height || 1) / (refH * targetScale) * (baseRailScale / targetScale)));
+        const startLeft = targetHookX - (170 * targetScale) * endScale;
+        const startTop = targetHookY;
+        const dx = sourceRect.left - startLeft;
+        const dy = sourceRect.top - startTop;
+
+        const anim = qvImg.animate(
+          [
+            {
+              transform: "translate3d(0px, 0px, 0px) scale(1)",
+              opacity: 1
+            },
+            {
+              transform: `translate3d(${dx}px, ${dy}px, 0px) scale(${endScale})`,
+              opacity: 0
+            }
+          ],
+          {
+            duration: 520,
+            easing: "cubic-bezier(0.55, 0, 0.2, 1)",
+            fill: "forwards"
+          }
+        );
+
+        document.body.classList.remove("qv-open");
+
+        anim.onfinish = () => {
+          if (token !== qvAnimToken) return;
+          qvPieceIndex = -1;
+          p.el.classList.remove("qv-hidden");
+          clearHover();
+        };
+      }
+
+      tabFront.addEventListener("click", () => {
+        if (qvActiveView === "front") return;
+        qvActiveView = "front";
+        syncQvFaces();
+      });
+
+      tabBack.addEventListener("click", () => {
+        if (qvActiveView === "back") return;
+        const p = qvPieceIndex >= 0 ? pieces[qvPieceIndex] : null;
+        if (p && p.customProduct) {
+          qvActiveView = "back";
+          syncQvFaces();
+          return;
+        }
+        sheetReady.back.then(() => {
+          if (qvPieceIndex >= 0) {
+            qvActiveView = "back";
+            syncQvFaces();
+          }
+        });
+      });
+
+      qvClose.addEventListener("click", () => {
+        if (isAddingToCart) return;
+        closeQuickView(true);
+      });
+
+      qvPdpLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (qvPieceIndex < 0) return;
+        const p = pieces[qvPieceIndex];
+        closeQuickView(false);
+        infoKicker.textContent = `PIECE ${qvPieceIndex + 1} OF ${pieces.length}`;
+        infoTitle.textContent = p.name;
+        infoContent.innerHTML = "";
+
+        const copyP = document.createElement("p");
+        copyP.className = "info-copy";
+        copyP.textContent = `${p.name} is priced at ${formatCurrency(p.price)} in sizes ${p.sizes.join(", ")} with both front and back views available in Quick View.`;
+        infoContent.appendChild(copyP);
+
+        const row = document.createElement("div");
+        row.className = "info-row";
+        row.textContent = `Selected Size: ${qvSelectedSize} · Color: ${qvSelectedColor} · Viewing: ${qvActiveView === "back" ? "Back" : "Front"}`;
+        infoContent.appendChild(row);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "info-action-btn";
+        btn.style.marginTop = `${14 * u}px`;
+        btn.textContent = "Add to Cart Now";
+        btn.addEventListener("click", () => {
+          addCartItem(p, qvSelectedSize, qvSelectedColor, qvActiveView);
+          closeInfoModal();
+          setDrawerOpen(true);
+        });
+        infoContent.appendChild(btn);
+        infoBackdrop.classList.add("is-open");
+      });
+
+      qvAddBtn.addEventListener("click", () => {
+        if (qvPieceIndex < 0 || isAddingToCart) return;
+        isAddingToCart = true;
+
+        const idx = qvPieceIndex;
+        const p = pieces[idx];
+        const chosenSize = qvSelectedSize;
+        const chosenColor = qvSelectedColor;
+        const activeSourceEl = p.customProduct
+          ? (qvActiveView === "back" ? qvCustomBack : qvCustomFront)
+          : (qvActiveView === "back" ? qvFaceBack : qvFaceFront);
+
+        if (prefersReducedMotion()) {
+          addCartItem(p, chosenSize, chosenColor, qvActiveView);
+          isAddingToCart = false;
+          closeQuickView(false);
+          return;
+        }
+
+        qvAddBtn.classList.add("is-adding");
+        qvAddBtn.disabled = true;
+        qvAddBtn.innerHTML = `<span class="qv-spinner" aria-hidden="true"></span><span>Adding…</span>`;
+
+        setTimeout(() => {
+          const rect = activeSourceEl.getBoundingClientRect();
+          const bagRect = bagBtn.getBoundingClientRect();
+
+          const clone = activeSourceEl.cloneNode(true);
+          clone.className = "fly-clone";
+          clone.style.opacity = "1";
+          clone.style.display = "block";
+          clone.style.left = `${rect.left}px`;
+          clone.style.top = `${rect.top}px`;
+          clone.style.width = `${rect.width}px`;
+          clone.style.height = `${rect.height}px`;
+          clone.style.transformOrigin = "50% 42%";
+          document.body.appendChild(clone);
+
+          closeQuickView(false);
+
+          p.el.classList.remove("qv-hidden");
+          p.dropEl.animate(
+            [
+              { transform: `translateY(${-24 * u}px)`, opacity: 0 },
+              { transform: "translateY(0px)", opacity: 1 }
+            ],
+            {
+              duration: 520,
+              delay: 260,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both"
+            }
+          );
+          p.swayVel += 1.4;
+
+          const startCenterX = rect.left + rect.width / 2;
+          const startCenterY = rect.top + rect.height / 2;
+          const endCenterX = bagRect.left + bagRect.width / 2;
+          const endCenterY = bagRect.top + bagRect.height / 2;
+
+          const deltaX = endCenterX - startCenterX;
+          const deltaY = endCenterY - startCenterY;
+
+          const bagHeight = bagRect.height || 22;
+          const cloneHeight = Math.max(1, rect.height);
+          const endScale = Math.max(0.04, (bagHeight * 1.6) / cloneHeight);
+          const midScale = (1 + endScale) * 0.42;
+
+          const flyAnim = clone.animate(
+            [
+              {
+                transform: "translate3d(0px, 0px, 0px) scale(1)",
+                opacity: 1
+              },
+              {
+                offset: 0.45,
+                transform: `translate3d(${deltaX * 0.45}px, ${deltaY * 0.45 - 90 * u}px, 0px) scale(${midScale})`,
+                opacity: 0.85
+              },
+              {
+                transform: `translate3d(${deltaX}px, ${deltaY}px, 0px) scale(${endScale})`,
+                opacity: 0.35
+              }
+            ],
+            {
+              duration: 820,
+              easing: "cubic-bezier(0.55, 0.05, 0.35, 1)",
+              fill: "forwards"
+            }
+          );
+
+          flyAnim.onfinish = () => {
+            clone.remove();
+            addCartItem(p, chosenSize, chosenColor, qvActiveView);
+
+            bagBadge.animate(
+              [
+                { transform: "scale(1)" },
+                { transform: "scale(1.45)" },
+                { transform: "scale(1)" }
+              ],
+              {
+                duration: 500,
+                easing: "cubic-bezier(0.3, 1.6, 0.5, 1)"
+              }
+            );
+
+            isAddingToCart = false;
+            qvAddBtn.classList.remove("is-adding");
+            qvAddBtn.disabled = false;
+            qvAddBtn.innerHTML = "Add to cart";
+          };
+        }, 1000);
+      });
+
+      function createCroppedThumbnail(item, boxW, boxH) {
+        const box = document.createElement("div");
+        box.className = "cart-thumb-box";
+        box.style.width = `${boxW}px`;
+        box.style.height = `${boxH}px`;
+
+        const view = item.view || "front";
+        if (item.customProduct) {
+          const img = document.createElement("img");
+          img.className = "cart-thumb-photo";
+          img.src = view === "back" ? (item.customProduct.backImage || item.customProduct.frontImage) : item.customProduct.frontImage;
+          img.alt = item.name;
+          box.appendChild(img);
+          return box;
+        }
+
+        const face = document.createElement("div");
+        face.className = "cart-thumb-face";
+        face.style.backgroundImage = `url("${activeSheetUrls[view]}")`;
+
+        const [y, h, hookX] = CROPS[view][item.k % CROPS[view].length];
+        const fitScale = Math.min(boxW / 340, boxH / (h + 6));
+        const paintedW = 340 * fitScale;
+        const paintedH = (h + 6) * fitScale;
+        const offsetX = (boxW - paintedW) / 2;
+        const offsetY = (boxH - paintedH) / 2;
+
+        face.style.width = `${paintedW}px`;
+        face.style.height = `${paintedH}px`;
+        face.style.left = `${offsetX}px`;
+        face.style.top = `${offsetY}px`;
+        face.style.backgroundSize = `${1360 * fitScale}px auto`;
+        face.style.backgroundPosition = `${-(hookX - 170) * fitScale}px ${-y * fitScale}px`;
+        box.appendChild(face);
+        return box;
+      }
+
+      function addCartItem(pieceObj, size, color, view = "front") {
+        orderReceipt.classList.remove("is-visible");
+        const price = Number(pieceObj.price) || DEFAULT_UNIT_PRICE;
+        const existingIndex = cartItems.findIndex(
+          (item) => item.name === pieceObj.name && item.size === size && (item.color || "") === (color || "")
+        );
+        if (existingIndex >= 0) {
+          const existing = cartItems.splice(existingIndex, 1)[0];
+          existing.qty += 1;
+          existing.view = view;
+          existing.price = price;
+          existing.isNew = true;
+          cartItems.unshift(existing);
+        } else {
+          cartItems.unshift({
+            id: `${pieceObj.index}-${size}-${color}-${Date.now()}`,
+            k: pieceObj.k,
+            customProduct: pieceObj.customProduct || null,
+            name: pieceObj.name,
+            price,
+            size,
+            color: color || "",
+            view,
+            qty: 1,
+            isNew: true
+          });
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const totalQty = cartItems.reduce((acc, item) => acc + item.qty, 0);
+        const totalPrice = cartItems.reduce((acc, item) => acc + item.qty * (Number(item.price) || DEFAULT_UNIT_PRICE), 0);
+
+        bagBadge.textContent = String(totalQty);
+        drawerCountChip.textContent = String(totalQty);
+        drawerTotalVal.textContent = formatCurrency(totalPrice);
+
+        drawerBody.innerHTML = "";
+        cartItems.forEach((item) => {
+          const unit = Number(item.price) || DEFAULT_UNIT_PRICE;
+          const row = document.createElement("div");
+          row.className = "cart-row";
+
+          const thumbBox = createCroppedThumbnail(item, 68 * u, 88 * u);
+
+          const infoCol = document.createElement("div");
+          const titleEl = document.createElement("div");
+          titleEl.className = "cart-item-name";
+          titleEl.textContent = item.name;
+
+          const subEl = document.createElement("div");
+          subEl.className = "cart-item-sub";
+          const colorText = item.color ? ` · Color: ${item.color}` : "";
+          subEl.innerHTML = `Size ${item.size}${colorText}<br />${formatCurrency(unit)}`;
+
+          const controlsEl = document.createElement("div");
+          controlsEl.className = "cart-controls";
+
+          const stepper = document.createElement("div");
+          stepper.className = "qty-stepper";
+
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.className = "qty-btn";
+          decBtn.textContent = "−";
+          decBtn.setAttribute("aria-label", `Decrease quantity of ${item.name}`);
+          decBtn.addEventListener("click", () => {
+            if (item.qty > 1) {
+              item.qty -= 1;
+            } else {
+              cartItems = cartItems.filter((c) => c.id !== item.id);
+            }
+            renderCart();
+          });
+
+          const qtyVal = document.createElement("span");
+          qtyVal.className = "qty-val";
+          qtyVal.textContent = String(item.qty);
+
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.className = "qty-btn";
+          incBtn.textContent = "+";
+          incBtn.setAttribute("aria-label", `Increase quantity of ${item.name}`);
+          incBtn.addEventListener("click", () => {
+            item.qty += 1;
+            renderCart();
+          });
+
+          stepper.appendChild(decBtn);
+          stepper.appendChild(qtyVal);
+          stepper.appendChild(incBtn);
+
+          const trashBtn = document.createElement("button");
+          trashBtn.type = "button";
+          trashBtn.className = "trash-btn";
+          trashBtn.setAttribute("aria-label", `Remove ${item.name}`);
+          trashBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5H13.5M6 4.5V3C6 2.5 6.4 2 7 2H9C9.6 2 10 2.5 10 3V4.5M12 4.5L11.4 13C11.35 13.6 10.85 14 10.25 14H5.75C5.15 14 4.65 13.6 4.6 13L4 4.5M6.8 7V11M9.2 7V11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          trashBtn.addEventListener("click", () => {
+            cartItems = cartItems.filter((c) => c.id !== item.id);
+            renderCart();
+          });
+
+          controlsEl.appendChild(stepper);
+          controlsEl.appendChild(trashBtn);
+
+          infoCol.appendChild(titleEl);
+          infoCol.appendChild(subEl);
+          infoCol.appendChild(controlsEl);
+
+          const lineTotal = document.createElement("div");
+          lineTotal.className = "cart-line-total";
+          lineTotal.textContent = formatCurrency(item.qty * unit);
+
+          row.appendChild(thumbBox);
+          row.appendChild(infoCol);
+          row.appendChild(lineTotal);
+          drawerBody.appendChild(row);
+        });
+      }
+
+      checkoutBtn.addEventListener("click", async () => {
+        if (!cartItems.length) return;
+        const custName = (customerNameInput.value || "").trim() || "Walk-in Customer";
+        const custContact = (customerContactInput.value || "").trim() || "Not Provided";
+        const cardDigits = (cardLastFourInput.value || "").trim();
+
+        const totalPrice = cartItems.reduce((acc, item) => acc + item.qty * (Number(item.price) || DEFAULT_UNIT_PRICE), 0);
+        const code = `MV-${Math.floor(100000 + Math.random() * 900000)}`;
+
+        await saveOrderToAdminDB({
+          id: code,
+          customerName: custName,
+          customerContact: custContact,
+          paymentMethod: selectedPaymentMethod,
+          cardLastFour: selectedPaymentMethod === "Online Card" ? cardDigits : "",
+          total: totalPrice,
+          createdAt: Date.now(),
+          items: cartItems.map((i) => ({
+            name: i.name,
+            size: i.size,
+            color: i.color,
+            qty: i.qty,
+            price: i.price
+          }))
+        });
+
+        checkoutStatusNote.textContent = `Order ${code} (${selectedPaymentMethod}) saved permanently in Admin DB.`;
+        orderReceiptId.textContent = `Order ${code} · ${selectedPaymentMethod}`;
+        orderReceiptTotal.textContent = formatCurrency(totalPrice);
+        orderReceiptList.innerHTML = "";
+
+        cartItems.forEach((item) => {
+          const unit = Number(item.price) || DEFAULT_UNIT_PRICE;
+          const entry = document.createElement("div");
+          entry.className = "order-receipt-item";
+
+          const miniThumb = createCroppedThumbnail(item, 44 * u, 56 * u);
+          miniThumb.className = "order-receipt-thumb";
+
+          const meta = document.createElement("div");
+          meta.className = "order-receipt-meta";
+          const colorInfo = item.color ? ` · ${item.color}` : "";
+          meta.innerHTML = `<div>${item.name}</div><div class="order-receipt-sub">Size ${item.size}${colorInfo} · Qty ${item.qty}</div>`;
+
+          const amt = document.createElement("div");
+          amt.className = "order-receipt-amt";
+          amt.textContent = formatCurrency(item.qty * unit);
+
+          entry.appendChild(miniThumb);
+          entry.appendChild(meta);
+          entry.appendChild(amt);
+          orderReceiptList.appendChild(entry);
+        });
+
+        orderReceipt.classList.add("is-visible");
+      });
+
+      function setDrawerOpen(open) {
+        document.body.classList.toggle("drawer-open", open);
+        if (open) {
+          setHoveredPiece(-1);
+          renderCart();
+        }
+      }
+
+      bagBtn.addEventListener("click", () => {
+        setDrawerOpen(!document.body.classList.contains("drawer-open"));
+      });
+
+      drawerClose.addEventListener("click", () => {
+        setDrawerOpen(false);
+      });
+
+      let introStarted = false;
+      function startIntroSequence() {
+        if (introStarted) return;
+        introStarted = true;
+        document.documentElement.classList.remove("is-loading");
+
+        if (prefersReducedMotion()) {
+          return;
+        }
+
+        const words = document.querySelectorAll("#headline .word");
+        words.forEach((w, j) => {
+          w.animate(
+            [
+              { filter: "blur(12px)", opacity: 0, transform: `translateY(${6 * u}px)` },
+              { filter: "blur(0px)", opacity: 1, transform: "translateY(0px)" }
+            ],
+            {
+              duration: 820,
+              delay: 60 + j * 110,
+              easing: "cubic-bezier(0.25, 0.8, 0.3, 1)",
+              fill: "both"
+            }
+          );
+        });
+
+        pieces.forEach((p, i) => {
+          const dropDelay = i * 70;
+          p.dropEl.animate(
+            [
+              { transform: `translateY(${-42 * u}px)`, opacity: 0, filter: "blur(6px)" },
+              { transform: "translateY(0px)", opacity: 1, filter: "blur(0px)" }
+            ],
+            {
+              duration: 620,
+              delay: dropDelay,
+              easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
+              fill: "backwards"
+            }
+          );
+
+          p.shadowEl.animate(
+            [
+              { opacity: 0 },
+              { opacity: 1 }
+            ],
+            {
+              duration: 620,
+              delay: dropDelay,
+              easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
+              fill: "backwards"
+            }
+          );
+
+          const sign = i % 2 === 0 ? 1.6 : -1.6;
+          p.swayTimer = setTimeout(() => {
+            p.swayVel += sign;
+          }, dropDelay + 420);
+        });
+
+        const footerTargets = [
+          { el: footerLeftEl, delay: 600 },
+          { el: document.getElementById("footerProgress"), delay: 680 },
+          { el: document.getElementById("footerRight"), delay: 760 }
+        ];
+
+        footerTargets.forEach(({ el, delay }) => {
+          el.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            {
+              duration: 420,
+              delay,
+              easing: "ease-out",
+              fill: "both"
+            }
+          );
+        });
+      }
+
+      let lastFrameTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - lastFrameTime;
+        lastFrameTime = now;
+        const dt = Math.min(3, Math.max(0.001, elapsed / 16.667));
+
+        const rect = pageEl.getBoundingClientRect();
+        const curW = rect.width || window.innerWidth;
+        const curH = rect.height || window.innerHeight;
+        if (curW && curH && (curW !== pageWidth || curH !== pageHeight)) {
+          updateMetrics();
+          syncHintCopy();
+        }
+        if (document.body.classList.contains("drawer-open")) {
+          renderRailCurve();
+        }
+
+        const prevCur = scrollCur;
+        scrollCur += (scrollTarget - scrollCur) * (1 - Math.pow(1 - 0.085, dt));
+        if (Math.abs(scrollTarget - scrollCur) < 0.02) {
+          scrollCur = scrollTarget;
+        }
+        scrollVel = (scrollCur - prevCur) / dt;
+
+        const maxS = getMaxScroll();
+        const progressRatio = maxS > 0 ? Math.max(0, Math.min(1, scrollCur / maxS)) : 0;
+        progressThumbEl.style.left = `${progressRatio * 42}%`;
+
+        const reduced = prefersReducedMotion();
+        const targetAngle = reduced ? 0 : Math.max(-7, Math.min(7, -scrollVel * 0.22));
+        const hoverScaleFactor = gs / 0.48;
+
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+
+          let desiredOffset = 0;
+          if (hoveredPiece >= 0) {
+            const d = i - hoveredPiece;
+            const absD = Math.min(4, Math.abs(d));
+            const signD = d > 0 ? 1 : d < 0 ? -1 : 0;
+            desiredOffset = signD * NEIGHBOUR_OFFSETS[absD] * hoverScaleFactor * u;
+          }
+          p.offset += (desiredOffset - p.offset) * (1 - Math.pow(1 - 0.16, dt));
+
+          const hookX = (start + i * gap) * u - scrollCur + p.offset;
+          const hookY = railY(hookX) - 3 * u;
+
+          p.el.style.transform = `translate3d(${hookX}px, ${hookY}px, 0px)`;
+
+          if (reduced) {
+            p.swayAngle = 0;
+            p.swayVel = 0;
+          } else {
+            p.swayVel += (targetAngle - p.swayAngle) * 0.05 * dt;
+            p.swayVel *= Math.pow(0.88, dt);
+            p.swayAngle += p.swayVel * dt;
+          }
+          p.swayEl.style.transform = `rotate(${p.swayAngle}deg)`;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", () => {
+        if (updateMetrics()) {
+          syncHintCopy();
+          if (qvPieceIndex >= 0) {
+            layoutQvGarment();
+          }
+          renderCart();
+        }
+      });
+
+      updateMetrics();
+      renderCart();
+      requestAnimationFrame(tick);
+
+      getOrCreateAdminCredentials()
+        .then((creds) => {
+          adminCreds = creds;
+        })
+        .catch(() => {});
+
+      loadCustomProductsFromDB()
+        .then((savedProducts) => {
+          if (savedProducts && savedProducts.length) {
+            savedProducts.forEach((prod) => appendCustomProductToRail(prod, false));
+            updateMetrics();
+          }
+        })
+        .catch(() => {});
+
+      const assetsReady = Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        sheetReady.side,
+        sheetReady.front
+      ]);
+
+      const failsafeTimer = setTimeout(startIntroSequence, 2500);
+      assetsReady.then(() => {
+        clearTimeout(failsafeTimer);
+        startIntroSequence();
+      });
+    })();
+  </script>
+</body>
+</html>
